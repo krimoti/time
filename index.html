@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="Referrer-Policy" content="no-referrer">
-  <title>TimeSync Pro v9 | תיאום פגישות בינלאומי</title>
+  <title>TimeSync Pro 16 | תיאום פגישות בינלאומי</title>
   <style>
     :root {
       --bg: #eef3fb;
@@ -19,6 +19,9 @@
       --text: #0f172a;
       --muted: #5b6b84;
       --border: #d7e1f0;
+      --border-accent: #c7daf8;
+      --input-bg: #fbfdff;
+      --chip-bg: #ffffff;
       --success-bg: #ecfdf5;
       --success-text: #065f46;
       --success-border: #a7f3d0;
@@ -30,6 +33,18 @@
       --conflict-border: #fca5a5;
       --il-color: #0ea5e9;
       --tg-color: #1a56db;
+      --card-host-a: #f3f7ff;
+      --card-host-b: #ffffff;
+      --map-ocean-a: #cfe4fb;
+      --map-ocean-b: #bfdbfe;
+      --map-land: #f4f8fd;
+      --map-land-stroke: #7e94b8;
+      --map-grid: #93c5fd;
+      --map-sun-line: #fbbf24;
+      --map-header-bg: #ffffff;
+      --map-status-bg: #f8fbff;
+      --glow-color: rgba(26, 86, 219, 0.24);
+      --glow-strong: rgba(26, 86, 219, 0.4);
       --radius: 14px;
       --radius-sm: 9px;
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
@@ -42,13 +57,101 @@
       --safe-r: env(safe-area-inset-right, 0px);
     }
 
+    /* Theme: Neon Aurora — deep night sky, cyan/violet glow */
+    :root[data-theme="aurora"] {
+      --bg: #080c1a;
+      --surface: #111933;
+      --surface-alt: #161f40;
+      --primary: #22d3ee;
+      --primary-dark: #0891b2;
+      --primary-soft: rgba(34, 211, 238, 0.16);
+      --accent: #a78bfa;
+      --text: #eaf2ff;
+      --muted: #8d9bc9;
+      --border: #26306a;
+      --border-accent: #345092;
+      --input-bg: #0e1530;
+      --chip-bg: #16204a;
+      --success-bg: rgba(52, 211, 153, 0.14);
+      --success-text: #5eead4;
+      --success-border: rgba(94, 234, 212, 0.4);
+      --warn-bg: rgba(250, 204, 21, 0.14);
+      --warn-text: #fde047;
+      --warn-border: rgba(253, 224, 71, 0.4);
+      --conflict-bg: rgba(251, 113, 133, 0.16);
+      --conflict-text: #fda4af;
+      --conflict-border: rgba(253, 164, 175, 0.45);
+      --il-color: #22d3ee;
+      --tg-color: #a78bfa;
+      --card-host-a: #141d42;
+      --card-host-b: #111933;
+      --map-ocean-a: #050814;
+      --map-ocean-b: #0b1230;
+      --map-land: #16204a;
+      --map-land-stroke: #4c63b6;
+      --map-grid: #3a4d99;
+      --map-sun-line: #22d3ee;
+      --map-header-bg: #111933;
+      --map-status-bg: #0e1530;
+      --glow-color: rgba(34, 211, 238, 0.45);
+      --glow-strong: rgba(167, 139, 250, 0.55);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 0 32px rgba(34, 211, 238, 0.22), 0 18px 44px rgba(0, 0, 0, 0.5);
+      --focus-ring: 0 0 0 3px rgba(34, 211, 238, 0.35);
+      color-scheme: dark;
+    }
+
+    /* Theme: Sunset Glow — warm charcoal, amber/pink glow */
+    :root[data-theme="sunset"] {
+      --bg: #170f10;
+      --surface: #221517;
+      --surface-alt: #2b1a1d;
+      --primary: #fb923c;
+      --primary-dark: #ea580c;
+      --primary-soft: rgba(251, 146, 60, 0.16);
+      --accent: #f472b6;
+      --text: #fdece3;
+      --muted: #c7978d;
+      --border: #3c2529;
+      --border-accent: #5c3334;
+      --input-bg: #190f11;
+      --chip-bg: #2b1a1d;
+      --success-bg: rgba(74, 222, 128, 0.14);
+      --success-text: #86efac;
+      --success-border: rgba(134, 239, 172, 0.4);
+      --warn-bg: rgba(250, 204, 21, 0.16);
+      --warn-text: #fde047;
+      --warn-border: rgba(253, 224, 71, 0.4);
+      --conflict-bg: rgba(248, 113, 113, 0.18);
+      --conflict-text: #fca5a5;
+      --conflict-border: rgba(252, 165, 165, 0.45);
+      --il-color: #fb923c;
+      --tg-color: #f472b6;
+      --card-host-a: #2b1a1d;
+      --card-host-b: #221517;
+      --map-ocean-a: #130c0f;
+      --map-ocean-b: #1e1215;
+      --map-land: #2b1a1d;
+      --map-land-stroke: #8a4f52;
+      --map-grid: #6b3d40;
+      --map-sun-line: #fb923c;
+      --map-header-bg: #221517;
+      --map-status-bg: #190f11;
+      --glow-color: rgba(251, 146, 60, 0.45);
+      --glow-strong: rgba(244, 114, 182, 0.55);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 0 32px rgba(244, 114, 182, 0.22), 0 18px 44px rgba(0, 0, 0, 0.5);
+      --focus-ring: 0 0 0 3px rgba(251, 146, 60, 0.35);
+      color-scheme: dark;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
     html { height: 100%; }
 
     body {
       background:
-        radial-gradient(circle at 12% 8%, rgba(26, 86, 219, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 92%, rgba(14, 165, 233, 0.08), transparent 38%),
+        radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 36%),
+        radial-gradient(circle at 88% 92%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 38%),
         var(--bg);
       color: var(--text);
       min-height: 100%;
@@ -56,6 +159,7 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
+      transition: background-color .25s, color .25s;
     }
 
     a { color: inherit; }
@@ -66,12 +170,12 @@
     body.compact .shell { display: none; }
     .widget-dock {
       display: none; width: 100%; max-width: 248px; background: var(--surface);
-      border: 1px solid #c3d9fa; border-radius: 22px; box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-accent); border-radius: 22px; box-shadow: var(--shadow-lg);
       padding: 18px 16px; text-align: center; cursor: pointer; user-select: none;
     }
     body.compact .widget-dock { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .widget-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid #c6dbfb; }
-    .widget-clock-wrap { width: 124px; height: 124px; border-radius: 50%; background: #fff; border: 1px solid #d7e2f0; padding: 5px; }
+    .widget-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-accent); }
+    .widget-clock-wrap { width: 124px; height: 124px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); padding: 5px; }
     .widget-times { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 6px; border-top: 1px solid var(--border); }
     .wt-box { background: var(--surface-alt); border-radius: 10px; padding: 6px 4px; }
     .wt-lbl { font-size: 0.68rem; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -81,36 +185,36 @@
     .shell { width: 100%; max-width: 940px; display: flex; flex-direction: column; gap: 8px; padding-bottom: calc(60px + var(--safe-b)); }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    .topbar {
+    /* Command bar: the one thing that's always there - type a country, read the answer */
+    .command-bar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: color-mix(in srgb, var(--surface) 96%, transparent); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+      padding: 9px 12px 11px; display: flex; flex-direction: column; gap: 7px;
     }
-    .topbar-inner { width: 100%; padding: 8px 2px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cmd-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
-    .brand h1 { font-size: 0.98rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand p { font-size: 0.68rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .icon-btn { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--border); background: var(--surface-alt); display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; flex-shrink: 0; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; box-shadow: 0 0 14px var(--glow-color); }
+    .brand h1 { font-size: 0.92rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .icon-btn { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; flex-shrink: 0; }
     .icon-btn:hover { background: var(--primary-soft); }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
 
     .btn, .mini-btn { border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); border-radius: var(--radius-sm); padding: 9px 13px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s, color .15s; min-height: var(--tap); }
     .mini-btn { padding: 8px 11px; min-height: 40px; font-size: 0.78rem; }
-    .btn:hover, .mini-btn:hover { background: var(--primary-soft); border-color: #c7daf8; color: var(--primary); }
+    .btn:hover, .mini-btn:hover { background: var(--primary-soft); border-color: var(--border-accent); color: var(--primary); }
     .btn:disabled, .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; border: none; padding: 10px 16px; font-size: 0.86rem; box-shadow: 0 4px 12px rgba(26, 86, 219, 0.24); }
-    .btn-primary:hover { filter: brightness(1.06); }
-    .btn-danger { background: #fff5f5; border-color: #fecaca; color: #b91c1c; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #0b1020; border: none; padding: 10px 16px; font-size: 0.86rem; box-shadow: 0 4px 16px var(--glow-color); font-weight: 800; }
+    :root:not([data-theme]) .btn-primary, :root[data-theme=""] .btn-primary { color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-danger { background: var(--conflict-bg); border-color: var(--conflict-border); color: var(--conflict-text); }
     .btn-block { width: 100%; }
+    .mini-btn.active { background: var(--primary); color: #0b1020; border-color: var(--primary); box-shadow: 0 0 12px var(--glow-color); }
 
-    .diff-pill { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 6px 11px; border-radius: 999px; direction: ltr; white-space: nowrap; }
+    .diff-pill { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #0b1020; font-size: 0.8rem; font-weight: 800; padding: 6px 11px; border-radius: 999px; direction: ltr; white-space: nowrap; box-shadow: 0 0 14px var(--glow-color); }
 
     /* Tile grid: everything always visible, no expand/collapse */
-    .tile-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 740px) { .tile-grid { grid-template-columns: 1fr 1fr; } .tile-full { grid-column: 1 / -1; } }
     .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
-    .tile.tile-result { border-color: #bcd4fb; box-shadow: var(--shadow-lg); }
     .tile-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
     .tile-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .tile-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.86rem; flex-shrink: 0; }
@@ -132,33 +236,74 @@
 
     input[type="text"], input[type="email"], input[type="url"], input[type="date"], input[type="time"], input[type="number"], select, textarea {
       width: 100%; padding: 10px 11px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
-      background: #fbfdff; color: var(--text); font-size: 1rem; outline: none; transition: border-color .15s, box-shadow .15s; min-height: var(--tap);
+      background: var(--input-bg); color: var(--text); font-size: 1rem; outline: none; transition: border-color .15s, box-shadow .15s; min-height: var(--tap);
     }
     textarea { min-height: 160px; }
     input[type="date"], input[type="time"], input[type="number"] { direction: ltr; text-align: center; font-weight: 600; }
     input[type="email"], input[type="url"] { direction: ltr; text-align: left; }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: var(--focus-ring); background: #fff; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: var(--focus-ring); }
     input:invalid { border-color: var(--conflict-border); }
+    select { color-scheme: inherit; }
 
     .fav-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
     .fav-chip { border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-size: 0.74rem; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer; min-height: 36px; }
-    .fav-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .fav-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 10px var(--glow-color); }
 
-    .clocks-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 10px; }
-    @media (max-width: 420px) { .clocks-row { grid-template-columns: 1fr 1fr; } .clocks-row .diff-wrap { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 8px; } }
-    .clock-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 9px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .clock-card.host { background: linear-gradient(180deg, #f3f7ff 0%, #ffffff 100%); border-color: #c3d9fa; }
-    .role-tag { font-size: 0.66rem; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 2px 8px; border-radius: 999px; }
-    .analog-wrap { width: 68px; height: 68px; border-radius: 50%; background: #fff; border: 1px solid #d7e2f0; padding: 4px; }
-    .digital-time { font-size: 1.1rem; font-weight: 800; color: var(--primary); direction: ltr; line-height: 1.05; }
-    .clock-card.guest .digital-time { color: var(--text); }
-    .digital-date { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
-    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-    .badge { font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid transparent; }
-    .badge-code { background: #fff; color: var(--primary); border-color: #c7daf8; direction: ltr; }
-    .badge-dst { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
-    .badge-std { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
-    .badge-conflict { background: var(--conflict-bg); color: var(--conflict-text); border-color: var(--conflict-border); }
+    /* Country carousel */
+    .carousel-wrap { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .carousel-nav { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); flex-shrink: 0; cursor: pointer; font-size: 1rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .carousel-nav:hover { background: var(--primary-soft); color: var(--primary); }
+    .carousel-track { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 3px 2px 8px; -webkit-overflow-scrolling: touch; flex: 1; scrollbar-width: thin; }
+    .carousel-card { scroll-snap-align: start; flex: 0 0 auto; width: 104px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface-alt); padding: 9px 7px; text-align: center; cursor: pointer; }
+    .carousel-card.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 10px var(--glow-color); }
+    .carousel-card .cc-name { font-size: 0.7rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .carousel-card .cc-time { font-size: 0.94rem; font-weight: 800; color: var(--primary); direction: ltr; margin-top: 4px; }
+    .carousel-card.active .cc-time { color: var(--primary); }
+    .fallback-details { margin-bottom: 9px; }
+    .fallback-details summary { font-size: 0.74rem; font-weight: 700; color: var(--muted); cursor: pointer; padding: 6px 2px; list-style: none; }
+    .fallback-details summary::-webkit-details-marker { display: none; }
+    .fallback-details summary::before { content: '▸ '; }
+    .fallback-details[open] summary::before { content: '▾ '; }
+    .fallback-details select { margin-top: 6px; }
+
+    /* Group tiles (company/group) for recipient picking */
+    .group-tiles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+    .group-tile { border: 1.5px solid var(--border); background: var(--surface-alt); color: var(--text); border-radius: 12px; padding: 7px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+    .group-tile.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 10px var(--glow-color); }
+    .group-tile .gt-count { font-size: 0.64rem; font-weight: 800; background: var(--chip-bg); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; }
+    .group-tile.active .gt-count { color: var(--primary); border-color: var(--border-accent); }
+
+    /* Recipient chips (quick add-to-email) */
+    .recipient-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .recipient-chip { border: 1px solid var(--border); background: var(--chip-bg); color: var(--text); font-size: 0.74rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; min-height: 34px; }
+    .recipient-chip .ck { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--border); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 0.62rem; }
+    .recipient-chip.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 8px var(--glow-color); }
+    .recipient-chip.selected .ck { background: var(--primary); border-color: var(--primary); color: #0b1020; }
+    .quick-add-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .quick-add-row input { flex: 1 1 120px; }
+    .recipients-line { font-size: 0.7rem; color: var(--muted); direction: ltr; text-align: left; margin-bottom: 10px; word-break: break-all; }
+
+    /* Command result: ישראל HH:MM <-> יעד HH:MM, one line, always live */
+    .command-result { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; flex-wrap: wrap; }
+    .cr-side { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .cr-side-end { flex-direction: row-reverse; }
+    .cr-flag { font-size: 1.05rem; line-height: 1; }
+    .cr-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .cr-side-end .cr-text { align-items: flex-end; }
+    .cr-label { font-size: 0.66rem; font-weight: 700; color: var(--muted); }
+    .cr-time { font-size: 1.14rem; font-weight: 800; color: var(--text); direction: ltr; }
+    .cr-tag { font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); white-space: nowrap; }
+    .cr-diff { font-size: 0.74rem; font-weight: 800; color: var(--primary); direction: ltr; white-space: nowrap; flex-shrink: 0; }
+    .cr-map-btn { width: 32px; height: 32px; font-size: 0.86rem; }
+    .cr-map-btn[aria-expanded="true"] { background: var(--primary); color: #0b1020; border-color: var(--primary); box-shadow: 0 0 10px var(--glow-color); }
+    @media (max-width: 420px) { .command-result { gap: 6px; } .cr-time { font-size: 1rem; } }
+
+    .map-panel { margin-top: 8px; }
+
+    /* Compose trigger + composer: hidden by default, opened deliberately */
+    .compose-trigger { display: flex; }
+    .composer[hidden] { display: none; }
+    .composer { display: flex; flex-direction: column; gap: 8px; }
 
     .conflict-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
     .conflict-item { font-size: 0.74rem; font-weight: 700; padding: 7px 10px; border-radius: 9px; display: flex; align-items: center; gap: 6px; }
@@ -167,10 +312,10 @@
     .conflict-item.ok { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
 
     /* Day/Night Interactive Map */
-    .map-box { border: 1px solid var(--border); border-radius: 12px; background: #dbeafe; overflow: hidden; }
-    .map-box.conflict { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16); }
-    .map-header { background: #fff; border-bottom: 1px solid var(--border); padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.76rem; }
-    .map-svg-wrap { position: relative; height: min(300px, 44vh); width: 100%; overflow: hidden; background: linear-gradient(180deg,#cfe4fb,#bfdbfe); cursor: grab; touch-action: none; }
+    .map-box { border: 1px solid var(--border); border-radius: 12px; background: var(--map-ocean-b); overflow: hidden; }
+    .map-box.conflict { border-color: var(--conflict-border); box-shadow: 0 0 0 3px var(--conflict-bg); }
+    .map-header { background: var(--map-header-bg); border-bottom: 1px solid var(--border); padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.76rem; }
+    .map-svg-wrap { position: relative; height: min(300px, 44vh); width: 100%; overflow: hidden; background: linear-gradient(180deg, var(--map-ocean-a), var(--map-ocean-b)); cursor: grab; touch-action: none; }
     .map-svg-wrap.dragging { cursor: grabbing; }
     .map-svg-wrap svg { width: 100%; height: 100%; display: block; user-select: none; }
     #mapViewport { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 0 0; }
@@ -179,34 +324,34 @@
     .map-controls {
       position: absolute; top: 8px; left: 8px; z-index: 5;
       display: flex; flex-direction: column; gap: 4px;
-      background: rgba(255, 255, 255, 0.95); border: 1px solid var(--border);
-      border-radius: 10px; padding: 4px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
     .map-ctrl-btn {
       width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 7px;
-      background: #fff; color: var(--text); font-weight: 800; font-size: 1rem; cursor: pointer;
+      background: var(--surface); color: var(--text); font-weight: 800; font-size: 1rem; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
-    .map-ctrl-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .map-ctrl-btn.active { background: var(--primary); color: #0b1020; border-color: var(--primary); box-shadow: 0 0 10px var(--glow-color); }
     .map-legend {
       position: absolute; bottom: 6px; right: 8px; z-index: 5;
-      background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--border);
       border-radius: 999px; padding: 3px 9px; font-size: 0.64rem; font-weight: 700; color: var(--muted);
       display: flex; gap: 8px; align-items: center; pointer-events: none; flex-wrap: wrap; max-width: 90%;
     }
     .leg-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-left: 3px; }
 
-    .land { fill: #f4f8fd; stroke: #7e94b8; stroke-width: 0.5; stroke-linejoin: round; }
-    .graticule { fill: none; stroke: #93c5fd; stroke-width: 0.5; stroke-dasharray: 3 4; opacity: 0.65; }
-    .night-overlay { fill: rgba(15, 23, 42, 0.42); pointer-events: none; }
-    .twilight-line { fill: none; stroke: #fbbf24; stroke-width: 1.3; opacity: 0.85; pointer-events: none; }
+    .land { fill: var(--map-land); stroke: var(--map-land-stroke); stroke-width: 0.5; stroke-linejoin: round; }
+    .graticule { fill: none; stroke: var(--map-grid); stroke-width: 0.5; stroke-dasharray: 3 4; opacity: 0.65; }
+    .night-overlay { fill: rgba(0, 0, 0, 0.42); pointer-events: none; }
+    .twilight-line { fill: none; stroke: var(--map-sun-line); stroke-width: 1.3; opacity: 0.9; pointer-events: none; }
     @keyframes pulseRing { 0% { r: 7; opacity: 0.9; } 100% { r: 26; opacity: 0; } }
     .pulse-anim { animation: pulseRing 1.9s ease-out infinite; }
-    .map-status-bar { padding: 7px 10px; background: #f8fbff; border-top: 1px solid var(--border); font-size: 0.76rem; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .map-status-bar { padding: 7px 10px; background: var(--map-status-bg); border-top: 1px solid var(--border); font-size: 0.76rem; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .map-status-bar.conflict { background: var(--conflict-bg); color: var(--conflict-text); border-top-color: var(--conflict-border); }
     .map-status-bar.ok { background: var(--success-bg); color: var(--success-text); border-top-color: var(--success-border); }
 
-    /* Editable Slots: internal scroll instead of pushing the page down */
+    /* Compact slot rows, internal scroll instead of pushing the page down */
     .scroll-pane { max-height: 280px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-left: 2px; padding-right: 2px; }
     .slots-grid { display: flex; flex-direction: column; gap: 7px; }
     .slot-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 9px; display: flex; flex-direction: column; gap: 5px; }
@@ -225,18 +370,76 @@
 
     .sticky-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border); box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
-      padding: 8px 10px calc(8px + var(--safe-b)); display: flex; justify-content: center;
+      background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+      padding: 8px 10px calc(8px + var(--safe-b)); display: none; justify-content: center;
     }
+    body.composer-open .sticky-bar { display: flex; }
     body.compact .sticky-bar { display: none; }
-    .sticky-inner { width: 100%; max-width: 760px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sticky-inner { width: 100%; max-width: 940px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .feedback { font-size: 0.78rem; font-weight: 800; color: var(--success-text); flex: 1 1 100%; text-align: center; order: 3; }
+
+    /* Settings overlay (country add, contact manager, backup, theme) */
+    .settings-overlay {
+      position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, 0.5);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .settings-overlay[hidden] { display: none; }
+    @media (min-width: 640px) { .settings-overlay { align-items: center; } }
+    .settings-panel {
+      width: 100%; max-width: 560px; max-height: min(86vh, 760px); background: var(--surface);
+      border-radius: 18px 18px 0 0; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden;
+      padding-bottom: var(--safe-b);
+    }
+    @media (min-width: 640px) { .settings-panel { border-radius: 18px; margin-bottom: 24px; } }
+    .settings-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .settings-head h2 { font-size: 0.96rem; font-weight: 800; }
+    .settings-body { overflow-y: auto; padding: 14px 16px 18px; }
+    .settings-section { margin-bottom: 18px; }
+    .settings-section h3 { font-size: 0.8rem; font-weight: 800; color: var(--muted); margin-bottom: 9px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .theme-swatch {
+      border: 2px solid var(--border); border-radius: 12px; padding: 10px 6px; cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--surface-alt);
+    }
+    .theme-swatch.selected { border-color: var(--primary); box-shadow: 0 0 12px var(--glow-color); }
+    .theme-swatch .swatch-dot { width: 30px; height: 30px; border-radius: 50%; }
+    .theme-swatch span { font-size: 0.7rem; font-weight: 700; }
+    .swatch-default { background: linear-gradient(135deg, #1a56db, #0ea5e9); }
+    .swatch-aurora { background: linear-gradient(135deg, #080c1a, #22d3ee, #a78bfa); }
+    .swatch-sunset { background: linear-gradient(135deg, #170f10, #fb923c, #f472b6); }
   </style>
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--surface-alt:#f7f8fb;--primary:#2f4bd8;--accent:#2f4bd8;--primary-soft:#e9edfd;--text:#172033;--muted:#4d596e;--border:#d5dbe6;--glow-color:transparent;--on:#fff;--shadow-lg:0 2px 10px #1720331a;--radius:18px}
+:root[data-theme="aurora"]{--bg:#15181e;--surface:#1e222b;--surface-alt:#262b36;--primary:#9db1ff;--accent:#9db1ff;--primary-soft:#2d3552;--text:#eef0f5;--muted:#b4bccb;--border:#3a4150;--input-bg:#181c24;--chip-bg:#262b36;--glow-color:transparent;--shadow-lg:none;--on:#10142a}
+:root[data-theme="sunset"]{--bg:#fff;--surface:#fff;--surface-alt:#fff;--primary:#0a2a9e;--accent:#0a2a9e;--primary-soft:#fff1a8;--text:#000;--muted:#222;--border:#222;--input-bg:#fff;--chip-bg:#fff;--success-bg:#fff;--success-text:#064e2b;--warn-bg:#fff;--warn-text:#6b3000;--conflict-bg:#fff;--conflict-text:#8b0000;--il-color:#005a80;--tg-color:#0a2a9e;--card-host-a:#fff;--card-host-b:#fff;--map-ocean-a:#dbeafe;--map-ocean-b:#dbeafe;--map-land:#fff;--map-land-stroke:#000;--map-header-bg:#fff;--map-status-bg:#fff;--glow-color:transparent;--on:#fff;color-scheme:light}
+html{font-size:17px}body{background:var(--bg)}.command-bar{position:static}
+.btn-primary,:root[data-theme] .btn-primary,.diff-pill,.brand-icon,.mini-btn.active{background:var(--primary);color:var(--on)!important}
+.swatch-aurora{background:#1e222b}.swatch-sunset{background:linear-gradient(90deg,#fff 50%,#000 50%)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:10px 0}
+.person{position:relative}.pick{width:100%;aspect-ratio:1;border:2px solid var(--border);border-radius:16px;background:var(--surface-alt);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:6px}
+.pick[aria-pressed=true]{border-color:var(--primary);background:var(--primary-soft);box-shadow:inset 0 0 0 2px var(--primary)}
+.face{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--primary);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:700}
+.pname{font-size:.8rem;font-weight:700;overflow:hidden;max-width:100%;white-space:nowrap;text-overflow:ellipsis}
+.cam{position:absolute;top:2px;left:2px;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--surface);cursor:pointer}
+.tick{position:absolute;top:8px;right:10px;font-weight:800;color:var(--primary);pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.bar input{flex:1;width:auto}
+#recipientsLine{direction:rtl;text-align:right}
+[hidden]{display:none!important}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:10px 0}
+.cname{font-weight:700;text-align:center}.ctime{font-size:1.6rem;font-weight:800;direction:ltr;color:var(--primary)}.cdate{font-size:.7rem;color:var(--muted)}
+.hero{background:var(--primary);color:var(--on);border-radius:18px;padding:20px;text-align:center}.hero .warn{margin-top:8px;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin:10px 0}
+.day{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:12px;cursor:pointer;background:var(--success-bg);color:var(--success-text);border:2px solid var(--success-border)}
+.day.bad{background:var(--conflict-bg);color:var(--conflict-text);border-color:var(--conflict-border)}
+.day[aria-pressed=true]{outline:4px solid var(--primary)}
+.foot{display:flex;gap:8px}.foot button{flex:1}
+</style>
 </head>
 <body>
   <div class="widget-dock" id="widgetDock" role="button" tabindex="0" aria-label="פתח את TimeSync Pro">
-    <span class="widget-badge"><span class="dot"></span> TimeSync v10</span>
+    <span class="widget-badge"><span class="dot"></span> TimeSync v14</span>
     <div class="widget-clock-wrap"><svg id="widgetClock" viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"></svg></div>
     <div class="widget-times">
       <div class="wt-box"><div class="wt-lbl">ישראל</div><div class="wt-val" id="wtIlTime">—</div></div>
@@ -244,107 +447,97 @@
     </div>
   </div>
 
+
   <div class="shell">
-    <header class="topbar">
-      <div class="topbar-inner">
+    <header class="command-bar" id="commandBar">
+      <div class="cmd-top">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">TS</div>
-          <div>
-            <h1>TimeSync Pro v10</h1>
-            <p>הכל גלוי תמיד • בלי לחיצות לפתיחה • מתעדכן מיידית</p>
+          <h1>TimeSync Pro 16</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="settingsBtn" title="הגדרות: מדינות, אנשי קשר, עיצוב, גיבוי" aria-label="פתח הגדרות">⚙️</button>
+          <button type="button" class="icon-btn" id="compactBtn" title="כיווץ לשעון צף" aria-label="כיווץ לשעון צף">◷</button>
+        </div>
+      </div>
+
+      <label for="searchCountry" class="sr-only">הקלידו מדינת יעד</label>
+      <input type="text" id="searchCountry" placeholder="הקלידו מדינת יעד... (רוסיה, ארה״ב, יפן)" autocomplete="off" maxlength="60" autofocus>
+
+      <div class="carousel-wrap">
+        <button type="button" class="carousel-nav" id="carouselPrev" aria-label="גלול שמאלה">‹</button>
+        <div class="carousel-track" id="countryCarousel" role="listbox" aria-label="בחירת מדינת יעד (גררו לצדדים)"></div>
+        <button type="button" class="carousel-nav" id="carouselNext" aria-label="גלול ימינה">›</button>
+      </div>
+      <details class="fallback-details">
+        <summary>או בחרו מהרשימה המלאה</summary>
+        <label for="targetZone" class="sr-only">מדינת יעד (מהרשימה המלאה)</label>
+        <select id="targetZone"></select>
+      </details>
+
+      <div class="command-result" id="commandResult">
+        <div class="cr-side">
+          <span class="cr-flag" id="cmdIlFlag" aria-hidden="true">☀️</span>
+          <div class="cr-text"><span class="cr-label">ישראל</span><span class="cr-time" id="cmdIlTime">--:--</span></div>
+          <span class="cr-tag" id="cmdIlTag" style="display:none;"></span>
+        </div>
+        <div class="cr-diff" id="cmdDiffPill">0h</div>
+        <div class="cr-side cr-side-end">
+          <button type="button" class="icon-btn cr-map-btn" id="mapToggleBtn" title="הצג מפת יום/לילה" aria-label="הצג מפת יום/לילה" aria-expanded="false">🌍</button>
+          <span class="cr-tag" id="cmdTgTag" style="display:none;"></span>
+          <div class="cr-text"><span class="cr-label" id="cmdTgLabel">יעד</span><span class="cr-time" id="cmdTgTime">--:--</span></div>
+          <span class="cr-flag" id="cmdTgFlag" aria-hidden="true">☀️</span>
+        </div>
+      </div>
+
+      <div class="map-panel" id="mapPanel" hidden>
+        <div class="map-box" id="mapBox">
+          <div class="map-header">
+            <strong id="mapCountryLabel">מפת עולם</strong>
+            <button type="button" class="mini-btn" id="mapModeBtn" title="הצגת שכבת יום/לילה: עכשיו בזמן אמת, או לפי המועד שנבחר" style="min-height:32px; padding:5px 10px; font-size:0.72rem;">🔴 מציג עכשיו</button>
+            <span id="mapMetaLabel" style="color:var(--muted);">—</span>
+          </div>
+          <div class="map-svg-wrap" id="mapWrap">
+            <div class="map-controls">
+              <button type="button" class="map-ctrl-btn" id="zoomInBtn" title="זום פנימה" aria-label="זום פנימה">+</button>
+              <button type="button" class="map-ctrl-btn" id="zoomOutBtn" title="זום החוצה" aria-label="זום החוצה">−</button>
+              <button type="button" class="map-ctrl-btn" id="zoomResetBtn" title="איפוס תצוגה" aria-label="איפוס תצוגה">↺</button>
+              <button type="button" class="map-ctrl-btn active" id="toggleDayNightBtn" title="שכבת יום/לילה" aria-label="הצג/הסתר שכבת יום-לילה">☀/☾</button>
+            </div>
+            <div class="map-legend">
+              <span><i class="leg-dot" style="background:var(--il-color);"></i>ישראל</span>
+              <span><i class="leg-dot" style="background:var(--tg-color);"></i>יעד</span>
+              <span><i class="leg-dot" style="background:#1e293b;"></i>לילה</span>
+            </div>
+            <svg id="worldMap" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="מפת עולם אינטראקטיבית המציגה את מיקום ישראל והיעד הנבחר">
+              <g id="mapViewport">
+                <g id="graticulesLayer"></g>
+                <g id="continentsLayer"></g>
+                <g id="dayNightLayer"></g>
+                <g id="customPinsLayer"></g>
+                <circle cx="597.7" cy="160.6" r="3.8" fill="var(--il-color)" stroke="#fff" stroke-width="1.2"/>
+                <circle id="mapPulse" class="pulse-anim" cx="500" cy="250" r="10" fill="rgba(26,86,219,0.22)" stroke="var(--tg-color)" stroke-width="1.6"/>
+                <circle id="mapPin" cx="500" cy="250" r="5.5" fill="var(--tg-color)" stroke="#ffffff" stroke-width="1.8"/>
+                <text id="mapPinLabel" x="500" y="238" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Target</text>
+              </g>
+            </svg>
+          </div>
+          <div class="map-status-bar" id="mapStatusBar">
+            <span id="mapStatusText">—</span>
+            <span id="mapPeriodText">—</span>
           </div>
         </div>
-        <button type="button" class="icon-btn" id="compactBtn" title="כיווץ לשעון צף" aria-label="כיווץ לשעון צף">◷</button>
       </div>
     </header>
 
-    <main class="tile-grid">
-      <!-- Tile: live result (always first, always fully visible) -->
-      <section class="tile tile-result tile-full" id="tile-top" aria-label="תוצאה מיידית">
-        <div class="tile-head">
-          <div class="tile-head-left"><span class="tile-icon" aria-hidden="true">⚡</span><span class="tile-title">תוצאה מיידית</span></div>
-          <span class="tile-badge" id="resultBadge">—</span>
-        </div>
-        <div class="tile-body">
-          <div class="result-row">
-            <span style="font-size:0.78rem; font-weight:700; color:var(--muted); white-space:nowrap;">השוואה מול:</span>
-            <label for="targetZone" class="sr-only">מדינת יעד</label>
-            <select id="targetZone" aria-describedby="weekendNote"></select>
-          </div>
-          <div class="clocks-row">
-            <div class="clock-card host">
-              <span class="role-tag">ישראל • מזמן</span>
-              <div class="analog-wrap"><svg id="ilClock" viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"></svg></div>
-              <div class="digital-time" id="ilTime">—</div>
-              <div class="digital-date" id="ilDate">—</div>
-              <div class="badges"><span class="badge badge-code" id="ilCodeBadge">IST</span><span class="badge badge-std" id="ilDstBadge">חורף</span></div>
-            </div>
-            <div class="diff-wrap" style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-              <div class="diff-pill" id="diffPill">0h</div>
-              <div style="font-size:0.7rem; color:var(--muted); font-weight:700;" id="diffSub">—</div>
-            </div>
-            <div class="clock-card guest">
-              <span class="role-tag" id="targetTitle">יעד</span>
-              <div class="analog-wrap"><svg id="tgClock" viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"></svg></div>
-              <div class="digital-time" id="tgTime">—</div>
-              <div class="digital-date" id="tgDate">—</div>
-              <div class="badges"><span class="badge badge-code" id="tgCodeBadge">—</span><span class="badge badge-std" id="tgDstBadge">—</span></div>
-            </div>
-          </div>
-          <div class="conflict-list" id="conflictList"></div>
-          <div class="result-summary" id="stripSummary">בחרו מועד ויעד כדי לראות תקציר פגישה.</div>
-        </div>
-      </section>
+    <div class="compose-trigger">
+      <button type="button" class="btn-primary btn-block" id="composeBtn" aria-expanded="false" aria-controls="composer">📅 הצע מועדים ושלח הזמנה</button>
+    </div>
 
-      <!-- Tile: Map -->
-      <section class="tile tile-full" id="tile-map">
-        <div class="tile-head">
-          <div class="tile-head-left"><span class="tile-icon" aria-hidden="true">🌍</span><span class="tile-title">מפת יום/לילה</span></div>
-          <span class="tile-badge" id="mapTileBadge">—</span>
-        </div>
-        <div class="tile-body" style="padding:0;">
-          <div class="map-box" id="mapBox">
-            <div class="map-header">
-              <strong id="mapCountryLabel">מפת עולם</strong>
-              <span id="mapMetaLabel" style="color:var(--muted);">—</span>
-            </div>
-            <div class="map-svg-wrap" id="mapWrap">
-              <div class="map-controls">
-                <button type="button" class="map-ctrl-btn" id="zoomInBtn" title="זום פנימה" aria-label="זום פנימה">+</button>
-                <button type="button" class="map-ctrl-btn" id="zoomOutBtn" title="זום החוצה" aria-label="זום החוצה">−</button>
-                <button type="button" class="map-ctrl-btn" id="zoomResetBtn" title="איפוס תצוגה" aria-label="איפוס תצוגה">↺</button>
-                <button type="button" class="map-ctrl-btn active" id="toggleDayNightBtn" title="שכבת יום/לילה" aria-label="הצג/הסתר שכבת יום-לילה">☀/☾</button>
-              </div>
-              <div class="map-legend">
-                <span><i class="leg-dot" style="background:var(--il-color);"></i>ישראל</span>
-                <span><i class="leg-dot" style="background:var(--tg-color);"></i>יעד</span>
-                <span><i class="leg-dot" style="background:#1e293b;"></i>לילה</span>
-              </div>
-              <svg id="worldMap" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="מפת עולם אינטראקטיבית המציגה את מיקום ישראל והיעד הנבחר">
-                <g id="mapViewport">
-                  <g id="graticulesLayer"></g>
-                  <g id="continentsLayer"></g>
-                  <g id="dayNightLayer"></g>
-                  <g id="customPinsLayer"></g>
-                  <circle cx="597.7" cy="160.6" r="3.8" fill="var(--il-color)" stroke="#fff" stroke-width="1.2"/>
-                  <circle id="mapPulse" class="pulse-anim" cx="500" cy="250" r="10" fill="rgba(26,86,219,0.22)" stroke="var(--tg-color)" stroke-width="1.6"/>
-                  <circle id="mapPin" cx="500" cy="250" r="5.5" fill="var(--tg-color)" stroke="#ffffff" stroke-width="1.8"/>
-                  <text id="mapPinLabel" x="500" y="238" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Target</text>
-                </g>
-              </svg>
-            </div>
-            <div class="map-status-bar" id="mapStatusBar">
-              <span id="mapStatusText">—</span>
-              <span id="mapPeriodText">—</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tile: Slots (paired with quick-pick) -->
+    <section class="composer" id="composer" hidden>
       <section class="tile" id="tile-slots">
         <div class="tile-head">
-          <div class="tile-head-left"><span class="tile-icon" aria-hidden="true">📅</span><span class="tile-title">מועדים להצעה</span></div>
+          <div class="tile-head-left"><span class="tile-icon" aria-hidden="true">📅</span><span class="tile-title">מועדים ופרטי פגישה</span></div>
           <span class="tile-badge" id="slotsTileBadge">—</span>
         </div>
         <div class="tile-body">
@@ -353,25 +546,9 @@
             <button type="button" class="mini-btn" id="addSlotBtn">+ הוסף מועד</button>
             <button type="button" class="mini-btn" id="smartSlotsBtn">איפוס ל-3 קרובים</button>
           </div>
-        </div>
-      </section>
 
-      <!-- Tile: Quick pick -->
-      <section class="tile" id="tile-quick">
-        <div class="tile-head">
-          <div class="tile-head-left"><span class="tile-icon" aria-hidden="true">⚙️</span><span class="tile-title">בחירה מהירה</span></div>
-        </div>
-        <div class="tile-body">
-          <div class="fav-bar" id="favBar" role="group" aria-label="מדינות מועדפות"></div>
-          <div class="field">
-            <label for="searchCountry">חיפוש מדינה / קוד</label>
-            <input type="text" id="searchCountry" placeholder="רוסיה, ארה״ב, גרמניה, יפן..." autocomplete="off" maxlength="60">
-          </div>
-          <span class="field-note" id="weekendNote">ימי סופ״ש מוצגים אוטומטית לפי המדינה שנבחרה למעלה</span>
-          <div class="field" style="margin-top:9px;">
-            <label for="meetingTitle">נושא הפגישה</label>
-            <input type="text" id="meetingTitle" placeholder="לדוגמה: Harness Review" maxlength="140">
-          </div>
+          <div style="border-top:1px solid var(--border); margin:12px 0 10px;"></div>
+          <div class="field"><label for="meetingTitle">נושא הפגישה</label><input type="text" id="meetingTitle" placeholder="לדוגמה: Harness Review" maxlength="140"></div>
           <div class="row-2">
             <div class="field">
               <label for="durationSelect">משך (דק׳)</label>
@@ -388,23 +565,30 @@
               </select>
             </div>
           </div>
-          <div class="field">
-            <label for="meetingLink">קישור פגישה</label>
-            <input type="url" id="meetingLink" placeholder="https://teams.microsoft.com/..." maxlength="400" inputmode="url">
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label for="selectedRecipients">נמענים נבחרים (To)</label>
-            <input type="text" id="selectedRecipients" readonly placeholder="אין נמענים מסומנים">
-          </div>
+          <div class="field" style="margin-bottom:0;"><label for="meetingLink">קישור פגישה</label><input type="url" id="meetingLink" placeholder="https://teams.microsoft.com/..." maxlength="400" inputmode="url"></div>
         </div>
       </section>
 
-      <!-- Tile: Mail -->
-      <section class="tile tile-full" id="tile-mail">
+      <section class="tile" id="tile-mail">
         <div class="tile-head">
-          <div class="tile-head-left"><span class="tile-icon" aria-hidden="true">✉️</span><span class="tile-title">מייל ותבניות</span></div>
+          <div class="tile-head-left"><span class="tile-icon" aria-hidden="true">✉️</span><span class="tile-title">נמענים ומייל</span></div>
+          <span class="tile-badge" id="contactsTileBadge">—</span>
         </div>
         <div class="tile-body">
+          <label class="field-note" style="display:block; margin-bottom:6px;">בחרו קבוצה/חברה, ואז סמנו ממנה נמענים:</label>
+          <div class="group-tiles" id="groupTiles" role="group" aria-label="בחירת קבוצה או חברה"></div>
+          <div class="recipient-bar" id="recipientBar" role="group" aria-label="בחירת נמענים מהקבוצה שנבחרה"></div>
+          <div class="quick-add-row">
+            <label for="quickContactName" class="sr-only">שם נמען חדש</label>
+            <input type="text" id="quickContactName" placeholder="שם" maxlength="120">
+            <label for="quickContactEmail" class="sr-only">אימייל נמען חדש</label>
+            <input type="email" id="quickContactEmail" placeholder="name@company.com" maxlength="180">
+            <button type="button" class="mini-btn" id="quickAddContactBtn">+ הוסף נמען</button>
+          </div>
+          <div class="recipients-line" id="recipientsLine">לא נבחרו נמענים</div>
+
+          <div style="border-top:1px solid var(--border); margin:4px 0 12px;"></div>
+
           <div class="row-2">
             <div class="field">
               <label for="templateType">סוג תבנית</label>
@@ -433,38 +617,27 @@
           </div>
         </div>
       </section>
+    </section>
+  </div>
+  <!-- Settings overlay: add country, manage contacts, themes, backup -->
+  <div class="settings-overlay" id="settingsOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-panel">
+      <div class="settings-head">
+        <h2 id="settingsTitle">הגדרות</h2>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="סגור הגדרות">✕</button>
+      </div>
+      <div class="settings-body">
+        <section class="settings-section">
+          <h3>ערכת צבעים</h3>
+          <div class="theme-grid" id="themeGrid" role="group" aria-label="בחירת ערכת צבעים">
+            <button type="button" class="theme-swatch" data-theme="" aria-label="ערכת ברירת מחדל"><span class="swatch-dot swatch-default"></span><span>ברירת מחדל</span></button>
+            <button type="button" class="theme-swatch" data-theme="aurora" aria-label="ערכת Neon Aurora"><span class="swatch-dot swatch-aurora"></span><span>Neon Aurora</span></button>
+            <button type="button" class="theme-swatch" data-theme="sunset" aria-label="ערכת Sunset Glow"><span class="swatch-dot swatch-sunset"></span><span>Sunset Glow</span></button>
+          </div>
+        </section>
 
-      <!-- Tile: Contacts & Backup -->
-      <section class="tile" id="tile-contacts">
-        <div class="tile-head">
-          <div class="tile-head-left"><span class="tile-icon" aria-hidden="true">👥</span><span class="tile-title">אנשי קשר</span></div>
-          <span class="tile-badge" id="contactsTileBadge">—</span>
-        </div>
-        <div class="tile-body">
-          <div class="row-2">
-            <div class="field"><label for="contactName" class="sr-only">שם מלא</label><input type="text" id="contactName" placeholder="שם מלא" maxlength="120"></div>
-            <div class="field"><label for="contactEmail" class="sr-only">אימייל</label><input type="email" id="contactEmail" placeholder="name@company.com" maxlength="180"></div>
-          </div>
-          <div class="field"><label for="contactZone" class="sr-only">אזור זמן</label><select id="contactZone"></select></div>
-          <div style="display:flex; gap:6px; margin-bottom:9px;">
-            <button type="button" class="mini-btn" id="saveContactBtn" style="flex:1;">שמור / עדכן</button>
-            <button type="button" class="mini-btn" id="clearContactFormBtn">נקה</button>
-          </div>
-          <div class="scroll-pane"><div class="contacts-list" id="contactsList"></div></div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px; border-top:1px solid var(--border); padding-top:9px;">
-            <button type="button" class="mini-btn" id="exportJsonBtn">ייצוא JSON</button>
-            <button type="button" class="mini-btn" id="importJsonBtn">ייבוא JSON</button>
-            <input type="file" id="importJsonFile" accept="application/json,.json" style="display:none;">
-          </div>
-        </div>
-      </section>
-
-      <!-- Tile: Add Custom Country -->
-      <section class="tile" id="tile-countries">
-        <div class="tile-head">
-          <div class="tile-head-left"><span class="tile-icon" aria-hidden="true">➕</span><span class="tile-title">הוספת מדינה</span></div>
-        </div>
-        <div class="tile-body">
+        <section class="settings-section">
+          <h3>הוספת מדינה למפה</h3>
           <div class="row-2">
             <div class="field"><label for="newCountryName">שם (עברית)</label><input type="text" id="newCountryName" placeholder="סעודיה – ריאד" maxlength="80"></div>
             <div class="field"><label for="newCountryEn">שם (אנגלית)</label><input type="text" id="newCountryEn" placeholder="Saudi Arabia (Riyadh)" maxlength="80"></div>
@@ -490,9 +663,35 @@
           <div class="field"><label for="newCountryDst">קוד קיץ</label><input type="text" id="newCountryDst" value="AST" maxlength="12"></div>
           <button type="button" class="btn-primary btn-block" id="addCountryBtn" style="margin-bottom:11px;">הוסף מדינה למפה</button>
           <div class="scroll-pane"><div class="contacts-list" id="customCountriesList"></div></div>
-        </div>
-      </section>
-    </main>
+        </section>
+
+        <section class="settings-section">
+          <h3>ניהול אנשי קשר</h3>
+          <div class="row-2">
+            <div class="field"><label for="contactName" class="sr-only">שם מלא</label><input type="text" id="contactName" placeholder="שם מלא" maxlength="120"></div>
+            <div class="field"><label for="contactEmail" class="sr-only">אימייל</label><input type="email" id="contactEmail" placeholder="name@company.com" maxlength="180"></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label for="contactCompany" class="sr-only">קבוצה / חברה</label><input type="text" id="contactCompany" placeholder="קבוצה / חברה (לא חובה)" maxlength="80"></div>
+            <div class="field"><label for="contactZone" class="sr-only">אזור זמן</label><select id="contactZone"></select></div>
+          </div>
+          <div style="display:flex; gap:6px; margin-bottom:9px;">
+            <button type="button" class="mini-btn" id="saveContactBtn" style="flex:1;">שמור / עדכן</button>
+            <button type="button" class="mini-btn" id="clearContactFormBtn">נקה</button>
+          </div>
+          <div class="scroll-pane"><div class="contacts-list" id="contactsList"></div></div>
+        </section>
+
+        <section class="settings-section" style="margin-bottom:4px;">
+          <h3>גיבוי</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="mini-btn" id="exportJsonBtn">ייצוא JSON</button>
+            <button type="button" class="mini-btn" id="importJsonBtn">ייבוא JSON</button>
+            <input type="file" id="importJsonFile" accept="application/json,.json" style="display:none;">
+          </div>
+        </section>
+      </div>
+    </div>
   </div>
 
   <div class="sticky-bar">
@@ -505,10 +704,10 @@
   <script>
     (function () {
       'use strict';
-      const PREFS_KEY = 'timesync_v10_prefs';
-      const CONTACTS_KEY = 'timesync_v10_contacts';
-      const TPL_KEY = 'timesync_v10_templates';
-      const CUSTOM_ZONES_KEY = 'timesync_v10_custom_zones';
+      const PREFS_KEY = 'timesync_v14_prefs';
+      const CONTACTS_KEY = 'timesync_v14_contacts';
+      const TPL_KEY = 'timesync_v14_templates';
+      const CUSTOM_ZONES_KEY = 'timesync_v14_custom_zones';
       const MAX_CONTACTS = 300, MAX_CUSTOM_ZONES = 60, MAX_SLOTS = 6;
 
       // Land coastlines: simplified world land polygons (Natural Earth 1:110m, public domain),
@@ -638,7 +837,7 @@
       ];
 
       const $ = (id) => document.getElementById(id);
-      let state = { lang: 'en', tplType: 'three_slots', compact: false, showDayNight: true, slots: [], contacts: [], selectedIds: [], editingContactId: null, customZones: [], templates: JSON.parse(JSON.stringify(DEFAULT_TEMPLATES)) };
+      let state = { lang: 'en', tplType: 'three_slots', theme: '', compact: false, showDayNight: true, mapTimeMode: 'now', expandedGroup: null, slots: [], contacts: [], selectedIds: [], editingContactId: null, customZones: [], templates: JSON.parse(JSON.stringify(DEFAULT_TEMPLATES)) };
       let mapCam = { scale: 1, tx: 0, ty: 0, dragging: false, lastX: 0, lastY: 0 };
 
       function allZones() { return [...BASE_ZONES, ...state.customZones]; }
@@ -823,13 +1022,21 @@
         if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
       }
 
-      function renderFavs() {
-        const bar = $('favBar'); bar.innerHTML = '';
-        FAVS.forEach(f => {
-          const b = document.createElement('button'); b.type = 'button'; b.className = 'fav-chip' + ($('targetZone').value === f.tz ? ' active' : '');
-          b.textContent = f.label; b.setAttribute('aria-pressed', $('targetZone').value === f.tz ? 'true' : 'false');
-          b.addEventListener('click', () => { $('searchCountry').value = ''; populateZones($('targetZone'), ''); $('targetZone').value = f.tz; focusZoneOnMap(f.tz); render(); });
-          bar.appendChild(b);
+      function renderCountryCarousel() {
+        const track = $('countryCarousel'); track.innerHTML = '';
+        const favTz = new Set(FAVS.map(f => f.tz));
+        const ordered = [...allZones()].sort((a, b) => (favTz.has(b.tz) ? 1 : 0) - (favTz.has(a.tz) ? 1 : 0));
+        const now = new Date();
+        const currentTz = $('targetZone').value;
+        ordered.forEach(z => {
+          const card = document.createElement('button'); card.type = 'button'; card.setAttribute('role', 'option');
+          card.className = 'carousel-card' + (z.tz === currentTz ? ' active' : '');
+          card.setAttribute('aria-selected', z.tz === currentTz ? 'true' : 'false');
+          const nameEl = document.createElement('div'); nameEl.className = 'cc-name'; nameEl.textContent = z.short;
+          const timeEl = document.createElement('div'); timeEl.className = 'cc-time'; timeEl.textContent = getLocalParts(now, z.tz).timeStr;
+          card.append(nameEl, timeEl);
+          card.addEventListener('click', () => { $('searchCountry').value = ''; populateZones($('targetZone'), ''); $('targetZone').value = z.tz; focusZoneOnMap(z.tz); render(); });
+          track.appendChild(card);
         });
       }
 
@@ -874,6 +1081,12 @@
           en.push(`${i + 1}) ${zoneObj.enName}: ${tgS.dateEn} ${tgS.timeStr}-${tgE.timeStr} | IL: ${ilS.dateEn} ${ilS.timeStr}-${ilE.timeStr}`);
           he.push(`${i + 1}) ישראל: ${ilS.dateHe} ${ilS.timeStr}-${ilE.timeStr} | ${zoneObj.short}: ${tgS.dateHe} ${tgS.timeStr}-${tgE.timeStr}`);
         });
+        const outOfRange = state.slots.some(s => { const y = Number(s.date.slice(0, 4)); return y < ISRAEL_HOLIDAYS_MIN_YEAR || y > ISRAEL_HOLIDAYS_MAX_YEAR; });
+        if (outOfRange) {
+          const note = document.createElement('div'); note.className = 'conflict-item side-tg'; note.style.background = 'var(--warn-bg)'; note.style.color = 'var(--warn-text)'; note.style.borderColor = 'var(--warn-border)'; note.style.marginTop = '4px';
+          note.textContent = `לוח החגים הישראלי בכלי זה מכוסה לשנים ${ISRAEL_HOLIDAYS_MIN_YEAR}-${ISRAEL_HOLIDAYS_MAX_YEAR}; מחוץ לטווח זה לא תתבצע בדיקת חגים אוטומטית.`;
+          c.appendChild(note);
+        }
         return { en, he };
       }
 
@@ -886,7 +1099,7 @@
           const main = document.createElement('div'); main.textContent = `${z.name} (${z.tz}) • ${z.lon}, ${z.lat} • סופ״ש: ${wkLabel}`;
           const act = document.createElement('div'); act.style.display = 'flex'; act.style.gap = '4px';
           const go = document.createElement('button'); go.type = 'button'; go.className = 'mini-btn'; go.textContent = 'הצג במפה';
-          go.addEventListener('click', () => { $('targetZone').value = z.tz; focusZoneOnMap(z.tz); scrollToTile('map'); render(); });
+          go.addEventListener('click', () => { $('targetZone').value = z.tz; focusZoneOnMap(z.tz); closeSettings(); setMapPanelOpen(true); window.scrollTo({ top: 0, behavior: 'smooth' }); render(); });
           const del = document.createElement('button'); del.type = 'button'; del.className = 'mini-btn btn-danger'; del.textContent = 'מחק';
           del.addEventListener('click', () => { state.customZones.splice(idx, 1); populateZones($('targetZone')); populateZones($('contactZone')); persist(); render(); feedback('המדינה הוסרה'); });
           act.append(go, del); row.append(main, act); list.appendChild(row);
@@ -904,17 +1117,69 @@
           cb.addEventListener('change', () => { state.selectedIds = cb.checked ? [...new Set([...state.selectedIds, c.id])] : state.selectedIds.filter(x => x !== c.id); persist(); render(); });
           const meta = document.createElement('div');
           const n = document.createElement('div'); n.style.fontWeight = '700'; n.textContent = c.name || c.email;
-          const e = document.createElement('div'); e.className = 'contact-email'; e.textContent = c.email;
+          const e = document.createElement('div'); e.className = 'contact-email'; e.textContent = c.email + (c.company ? ` · ${c.company}` : '');
           meta.append(n, e); main.append(cb, meta);
           const act = document.createElement('div'); act.style.display = 'flex'; act.style.gap = '4px';
           const eb = document.createElement('button'); eb.type = 'button'; eb.className = 'mini-btn'; eb.textContent = 'ערוך';
-          eb.addEventListener('click', () => { state.editingContactId = c.id; $('contactName').value = c.name; $('contactEmail').value = c.email; $('contactZone').value = c.tz || 'America/New_York'; scrollToTile('contacts'); });
+          eb.addEventListener('click', () => { state.editingContactId = c.id; $('contactName').value = c.name; $('contactEmail').value = c.email; $('contactCompany').value = c.company || ''; $('contactZone').value = c.tz || 'America/New_York'; $('contactName').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('contactName').focus(); });
           const db = document.createElement('button'); db.type = 'button'; db.className = 'mini-btn btn-danger'; db.textContent = 'מחק';
           db.addEventListener('click', () => { state.contacts = state.contacts.filter(x => x.id !== c.id); state.selectedIds = state.selectedIds.filter(x => x !== c.id); persist(); render(); feedback('איש הקשר נמחק'); });
           act.append(eb, db); row.append(main, act); list.appendChild(row);
         });
-        $('selectedRecipients').value = emails.join(', ');
+        return emails;
       }
+
+      const UNGROUPED_LABEL = 'ללא קבוצה';
+      function getGroupsMap() {
+        const map = new Map();
+        state.contacts.forEach(c => {
+          const g = (c.company || '').trim() || UNGROUPED_LABEL;
+          if (!map.has(g)) map.set(g, []);
+          map.get(g).push(c);
+        });
+        return map;
+      }
+
+      function renderGroupTiles() {
+        const wrap = $('groupTiles'); wrap.innerHTML = '';
+        const groups = getGroupsMap();
+        if (!groups.size) { const empty = document.createElement('div'); empty.className = 'empty-state'; empty.textContent = 'אין עדיין אנשי קשר שמורים — הוסיפו נמען למטה.'; wrap.appendChild(empty); state.expandedGroup = null; return; }
+        if (state.expandedGroup && !groups.has(state.expandedGroup)) state.expandedGroup = null;
+        if (!state.expandedGroup) state.expandedGroup = [...groups.keys()][0];
+        groups.forEach((contacts, group) => {
+          const selectedCount = contacts.filter(c => state.selectedIds.includes(c.id)).length;
+          const tile = document.createElement('button'); tile.type = 'button'; tile.className = 'group-tile' + (state.expandedGroup === group ? ' active' : '');
+          tile.setAttribute('aria-pressed', state.expandedGroup === group ? 'true' : 'false');
+          const lbl = document.createElement('span'); lbl.textContent = group;
+          const count = document.createElement('span'); count.className = 'gt-count'; count.textContent = selectedCount ? `${selectedCount}/${contacts.length}` : String(contacts.length);
+          tile.append(lbl, count);
+          tile.addEventListener('click', () => { state.expandedGroup = (state.expandedGroup === group) ? null : group; persist(); render(); });
+          wrap.appendChild(tile);
+        });
+      }
+
+      function renderRecipientChips() {
+        const bar = $('recipientBar'); bar.innerHTML = '';
+        const groups = getGroupsMap();
+        const list = state.expandedGroup ? (groups.get(state.expandedGroup) || []) : [];
+        if (state.contacts.length && !list.length) { const empty = document.createElement('div'); empty.className = 'empty-state'; empty.textContent = 'בחרו קבוצה למעלה כדי לראות את אנשי הקשר שלה.'; bar.appendChild(empty); }
+        list.forEach(c => {
+          const selected = state.selectedIds.includes(c.id);
+          const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'recipient-chip' + (selected ? ' selected' : '');
+          chip.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          const ck = document.createElement('span'); ck.className = 'ck'; ck.textContent = selected ? '✓' : ''; ck.setAttribute('aria-hidden', 'true');
+          const lbl = document.createElement('span'); lbl.textContent = c.name || c.email;
+          chip.append(ck, lbl);
+          chip.addEventListener('click', () => { state.selectedIds = selected ? state.selectedIds.filter(x => x !== c.id) : [...new Set([...state.selectedIds, c.id])]; persist(); render(); });
+          bar.appendChild(chip);
+        });
+        const allSelectedEmails = state.contacts.filter(c => state.selectedIds.includes(c.id) && c.email).map(c => c.email);
+        $('recipientsLine').textContent = allSelectedEmails.length ? `ייפתח אל: ${allSelectedEmails.join(', ')}` : 'לא נבחרו נמענים';
+        return allSelectedEmails;
+      }
+
+      function closeSettings() { $('settingsOverlay').hidden = true; }
+      function openSettings() { $('settingsOverlay').hidden = false; }
 
       function updateMapPin(zoneObj, tgP, conf, startDate) {
         const px = lonToX(zoneObj.lon), py = latToY(zoneObj.lat);
@@ -922,14 +1187,24 @@
         $('mapPulse').setAttribute('cx', px); $('mapPulse').setAttribute('cy', py); $('mapPulse').setAttribute('stroke', col); $('mapPulse').setAttribute('fill', conf.length ? 'rgba(220,38,38,0.22)' : 'rgba(26,86,219,0.18)');
         $('mapPin').setAttribute('cx', px); $('mapPin').setAttribute('cy', py); $('mapPin').setAttribute('fill', col);
         $('mapPinLabel').setAttribute('x', px); $('mapPinLabel').setAttribute('y', py - 9); $('mapPinLabel').textContent = zoneObj.short;
-        renderDayNight(startDate); renderCustomPins(zoneObj.tz);
+
+        // The shaded day/night layer reflects either the real current moment ("now", live and
+        // ticking) or the proposed meeting slot's time ("slot") - never both at once, so the map
+        // is never ambiguous about which it's showing. Default is "now", since that's what a
+        // day/night map is naturally read as.
+        const liveMode = state.mapTimeMode !== 'slot';
+        const mapDate = liveMode ? new Date() : startDate;
+        const mapParts = liveMode ? getLocalParts(mapDate, zoneObj.tz) : tgP;
+        renderDayNight(mapDate); renderCustomPins(zoneObj.tz);
         $('mapBox').classList.toggle('conflict', conf.length > 0);
         $('mapCountryLabel').textContent = `${zoneObj.name} (${zoneObj.tz})`;
-        $('mapMetaLabel').textContent = `${tgP.dateEn} • ${periodLabel(tgP.hh)} • ${Math.round(mapCam.scale * 100)}%`;
+        $('mapMetaLabel').textContent = `${mapParts.dateEn} • ${periodLabel(mapParts.hh)} • ${Math.round(mapCam.scale * 100)}%`;
         $('mapStatusBar').classList.toggle('conflict', conf.length > 0);
         $('mapStatusBar').classList.toggle('ok', conf.length === 0);
-        $('mapStatusText').textContent = conf.length ? `⚠️ ${conf.length} התנגשויות נמצאו` : '✓ ללא התנגשות חג או סופ״ש';
-        $('mapPeriodText').textContent = `${tgP.timeStr} (${periodLabel(tgP.hh)})`;
+        $('mapStatusText').textContent = (conf.length ? `⚠️ ${conf.length} התנגשויות במועד שנבחר` : '✓ אין התנגשות חג/סופ״ש במועד שנבחר');
+        $('mapPeriodText').textContent = liveMode ? `עכשיו: ${mapParts.timeStr} (${periodLabel(mapParts.hh)})` : `במועד שנבחר: ${mapParts.timeStr} (${periodLabel(mapParts.hh)})`;
+        $('mapModeBtn').textContent = liveMode ? '🔴 מציג עכשיו' : '📅 מציג מועד נבחר';
+        $('mapModeBtn').setAttribute('aria-pressed', liveMode ? 'false' : 'true');
       }
       function periodLabel(hh) { return hh < 12 ? 'בוקר' : (hh < 17 ? 'צהריים/אחה״צ' : (hh < 21 ? 'ערב' : 'לילה')); }
 
@@ -945,62 +1220,72 @@
         feedback(`קובץ .ics למועד ${slotIndex + 1} הורד`);
       }
 
-      function scrollToTile(key) { const el = $('tile-' + key); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      // Scrolls so `el`'s top edge lands just below the sticky command bar, instead of right at the
+      // viewport top where the bar would then cover it. Reads the bar's live height each time, since
+      // it grows when the map panel inside it is open.
+      function scrollBelowCommandBar(el) {
+        const barH = $('commandBar').getBoundingClientRect().height;
+        const elY = el.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, elY - barH - 10), behavior: 'smooth' });
+      }
+      function setMapPanelOpen(open) {
+        $('mapPanel').hidden = !open;
+        $('mapToggleBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      function setComposerOpen(open) {
+        $('composer').hidden = !open;
+        $('composeBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+        $('composeBtn').textContent = open ? '✕ סגור' : '📅 הצע מועדים ושלח הזמנה';
+        document.body.classList.toggle('composer-open', open);
+        if (open) scrollBelowCommandBar($('composer'));
+      }
 
       function persist() {
-        storageWrite(PREFS_KEY, { tz: $('targetZone').value, duration: $('durationSelect').value, platform: $('platformSelect').value, link: $('meetingLink').value, lang: state.lang, tplType: state.tplType, compact: state.compact, showDayNight: state.showDayNight, slots: state.slots, selectedIds: state.selectedIds });
+        storageWrite(PREFS_KEY, { tz: $('targetZone').value, duration: $('durationSelect').value, platform: $('platformSelect').value, link: $('meetingLink').value, lang: state.lang, tplType: state.tplType, theme: state.theme, compact: state.compact, showDayNight: state.showDayNight, mapTimeMode: state.mapTimeMode, slots: state.slots, selectedIds: state.selectedIds });
         storageWrite(CONTACTS_KEY, state.contacts); storageWrite(TPL_KEY, state.templates); storageWrite(CUSTOM_ZONES_KEY, state.customZones);
       }
       function feedback(msg) { $('feedback').textContent = msg; setTimeout(() => { if ($('feedback').textContent === msg) $('feedback').textContent = ''; }, 2400); }
+
+      const WD_IDX_MAP = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+      // The command bar is always about the real current moment - never the proposed slot.
+      function renderCommandBar(zoneObj) {
+        const now = new Date();
+        const ilOff = getOffsetMinutes(now, 'Asia/Jerusalem'), tgOff = getOffsetMinutes(now, zoneObj.tz);
+        const ilP = getLocalParts(now, 'Asia/Jerusalem'), tgP = getLocalParts(now, zoneObj.tz);
+        drawClock($('widgetClock'), ilP.hh, ilP.mm);
+        $('wtIlTime').textContent = ilP.timeStr; $('wtTgLabel').textContent = zoneObj.short; $('wtTgTime').textContent = tgP.timeStr;
+
+        $('cmdIlTime').textContent = ilP.timeStr;
+        $('cmdTgTime').textContent = tgP.timeStr;
+        $('cmdTgLabel').textContent = zoneObj.short;
+        $('cmdIlFlag').textContent = (ilP.hh < 6 || ilP.hh >= 20) ? '🌙' : '☀️';
+        $('cmdTgFlag').textContent = (tgP.hh < 6 || tgP.hh >= 20) ? '🌙' : '☀️';
+
+        const diff = tgOff - ilOff, absD = Math.abs(diff);
+        $('cmdDiffPill').textContent = diff === 0 ? '0h' : `${diff > 0 ? '+' : '-'}${Math.floor(absD / 60)}h${absD % 60 ? absD % 60 + 'm' : ''}`;
+
+        const ilTagText = (() => { const h = getIsraelHolidayName(ilP.ymd); if (h) return `חג: ${h.name}`; return isWeekendDay(ISRAEL_WEEKEND, ilP.wdIdx) ? 'סופ״ש' : ''; })();
+        $('cmdIlTag').textContent = ilTagText; $('cmdIlTag').style.display = ilTagText ? '' : 'none';
+
+        const tgTagText = (() => { const h = getHolidayName(zoneObj, tgP.ymd); if (h) return `חג: ${h}`; return isWeekendDay(zoneObj.weekendDays || [0, 6], WD_IDX_MAP[tgP.wdShort]) ? 'סופ״ש' : ''; })();
+        $('cmdTgTag').textContent = tgTagText; $('cmdTgTag').style.display = tgTagText ? '' : 'none';
+      }
 
       function render() {
         const zoneObj = allZones().find(z => z.tz === $('targetZone').value) || BASE_ZONES[0];
         const durationMin = Number($('durationSelect').value) || 60, s1 = state.slots[0] || { date: '2026-12-23', time: '10:00' };
         const start1 = parseIsraelTime(s1.date, s1.time), end1 = new Date(start1.getTime() + durationMin * 60000);
-        const ilOff = getOffsetMinutes(start1, 'Asia/Jerusalem'), ilDst = isDST(start1, 'Asia/Jerusalem');
-        const ilP = getLocalParts(start1, 'Asia/Jerusalem'), ilE = getLocalParts(end1, 'Asia/Jerusalem'), ilCode = ilDst ? 'IDT' : 'IST';
-        const tgOff = getOffsetMinutes(start1, zoneObj.tz), tgDst = isDST(start1, zoneObj.tz);
-        const tgP = getLocalParts(start1, zoneObj.tz), tgE = getLocalParts(end1, zoneObj.tz), tgCode = tgDst ? zoneObj.dst : zoneObj.std;
-        const conf = detectConflicts(zoneObj, ilP, tgP);
+        const ilP1 = getLocalParts(start1, 'Asia/Jerusalem'), ilE1 = getLocalParts(end1, 'Asia/Jerusalem');
+        const tgP1 = getLocalParts(start1, zoneObj.tz), tgE1 = getLocalParts(end1, zoneObj.tz);
+        const ilCode1 = isDST(start1, 'Asia/Jerusalem') ? 'IDT' : 'IST', tgCode1 = isDST(start1, zoneObj.tz) ? zoneObj.dst : zoneObj.std;
+        const conf1 = detectConflicts(zoneObj, ilP1, tgP1);
 
-        drawClock($('ilClock'), ilP.hh, ilP.mm); drawClock($('tgClock'), tgP.hh, tgP.mm); drawClock($('widgetClock'), ilP.hh, ilP.mm);
-        $('wtIlTime').textContent = ilP.timeStr; $('wtTgLabel').textContent = zoneObj.short; $('wtTgTime').textContent = tgP.timeStr;
-        $('ilTime').textContent = ilP.timeStr; $('ilDate').textContent = ilP.dateHe; $('ilCodeBadge').textContent = `${ilCode} (${formatOffset(ilOff)})`;
-        $('ilDstBadge').textContent = ilDst ? 'קיץ' : 'חורף'; $('ilDstBadge').className = 'badge ' + (ilDst ? 'badge-dst' : 'badge-std');
-        $('targetTitle').textContent = zoneObj.short; $('tgTime').textContent = tgP.timeStr; $('tgDate').textContent = tgP.dateHe;
-        $('tgCodeBadge').textContent = `${tgCode} (${formatOffset(tgOff)})`;
-        $('tgDstBadge').textContent = zoneObj.std === zoneObj.dst ? 'קבוע' : (tgDst ? 'קיץ' : 'חורף'); $('tgDstBadge').className = 'badge ' + (tgDst ? 'badge-dst' : 'badge-std');
-
-        const diff = tgOff - ilOff, absD = Math.abs(diff);
-        const diffText = diff === 0 ? '0h' : `${diff > 0 ? '+' : '-'}${Math.floor(absD / 60)}h${absD % 60 ? absD % 60 + 'm' : ''}`;
-        $('diffPill').textContent = diffText;
-        $('diffSub').textContent = diff === 0 ? 'זהה' : (diff > 0 ? 'מקדים' : 'מאחר');
-
-        $('conflictList').innerHTML = '';
-        if (conf.length) {
-          conf.forEach(cc => { const ci = document.createElement('div'); ci.className = 'conflict-item side-' + cc.side; ci.textContent = (cc.side === 'il' ? 'ישראל: ' : '') + cc.text; $('conflictList').appendChild(ci); });
-        } else {
-          const ok = document.createElement('div'); ok.className = 'conflict-item ok'; ok.textContent = '✓ המועד הראשון פנוי - אין התנגשות סופ״ש או חג בשני הצדדים'; $('conflictList').appendChild(ok);
-        }
-        if (ilP.ymd < `${ISRAEL_HOLIDAYS_MIN_YEAR}-01-01` || ilP.ymd.slice(0, 4) > String(ISRAEL_HOLIDAYS_MAX_YEAR)) {
-          const note = document.createElement('div'); note.className = 'conflict-item side-tg'; note.style.background = 'var(--warn-bg)'; note.style.color = 'var(--warn-text)'; note.style.borderColor = 'var(--warn-border)';
-          note.textContent = `לוח החגים הישראלי בכלי זה מכוסה לשנים ${ISRAEL_HOLIDAYS_MIN_YEAR}-${ISRAEL_HOLIDAYS_MAX_YEAR}; מחוץ לטווח זה לא תתבצע בדיקת חגים אוטומטית.`;
-          $('conflictList').appendChild(note);
-        }
-
-        // Always-visible status strip
-        const titleForSummary = sanitizeText($('meetingTitle').value.trim(), 140) || 'הפגישה';
-        const statusEmoji = conf.length ? `⚠️ ${conf.length} התנגשויות · ` : '✓ פנוי · ';
-        $('stripSummary').textContent = `${statusEmoji}${titleForSummary}: ${ilP.dateEn} ${ilP.timeStr} בישראל = ${tgP.dateEn} ${tgP.timeStr} ב${zoneObj.short}`;
-
-        updateMapPin(zoneObj, tgP, conf, start1);
+        renderCommandBar(zoneObj);
+        updateMapPin(zoneObj, tgP1, conf1, start1);
         const slotsText = renderSlots(zoneObj, durationMin);
-        renderContacts(); renderCustomCountriesList(); renderFavs();
+        renderContacts(); renderGroupTiles(); renderRecipientChips(); renderCustomCountriesList(); renderCountryCarousel();
 
-        $('resultBadge').textContent = conf.length ? `⚠️ ${conf.length} התנגשויות` : '✓ פנוי';
-        $('resultBadge').className = 'tile-badge ' + (conf.length ? 'conflict' : 'ok');
-        $('mapTileBadge').textContent = conf.length ? `⚠️ ${conf.length} התנגשויות` : '✓ פנוי';
-        $('mapTileBadge').className = 'tile-badge ' + (conf.length ? 'conflict' : 'ok');
         const slotConflicts = state.slots.filter(s => { const st = parseIsraelTime(s.date, s.time); return detectConflicts(zoneObj, getLocalParts(st, 'Asia/Jerusalem'), getLocalParts(st, zoneObj.tz)).length > 0; }).length;
         $('slotsTileBadge').textContent = `${state.slots.length} מועדים${slotConflicts ? ` • ${slotConflicts} עם התנגשות` : ''}`;
         $('slotsTileBadge').className = 'tile-badge' + (slotConflicts ? ' conflict' : '');
@@ -1013,11 +1298,158 @@
         $('invitePreview').dir = state.lang === 'en' ? 'ltr' : 'rtl';
         $('invitePreview').value = rawTpl.replaceAll('{{title}}', title).replaceAll('{{duration}}', String(durationMin)).replaceAll('{{platform}}', platform)
           .replaceAll('{{slots_en}}', slotsText.en.join('\n')).replaceAll('{{slots_he}}', slotsText.he.join('\n'))
-          .replaceAll('{{slot1_target}}', `${tgP.dateEn} ${tgP.timeStr}-${tgE.timeStr} (${tgCode})`).replaceAll('{{slot1_il}}', `${ilP.dateEn} ${ilP.timeStr}-${ilE.timeStr} (${ilCode})`).replaceAll('{{link_line}}', linkLine);
+          .replaceAll('{{slot1_target}}', `${tgP1.dateEn} ${tgP1.timeStr}-${tgE1.timeStr} (${tgCode1})`).replaceAll('{{slot1_il}}', `${ilP1.dateEn} ${ilP1.timeStr}-${ilE1.timeStr} (${ilCode1})`).replaceAll('{{link_line}}', linkLine);
         persist();
       }
 
-      const mapWrap = $('mapWrap');
+      
+/* v15 */
+const NKEY='timesync_v14_named', ALL='הכל';
+let by='group', filter=ALL, dirty=false;
+let named=storageRead(NKEY,{list:[],active:null});
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;};
+const btn=(x,fn,c)=>{const b=el('button',c||'mini-btn',x);b.type='button';b.onclick=fn;return b;};
+const update=()=>{persist();render();};
+
+/* recipients */
+const who=el('section','tile');who.innerHTML='<div class="tile-head"><span class="tile-title">למי שולחים?</span></div><div class="tile-body"></div>';
+const body=who.lastChild, modes=el('div','bar'), tiles=$('groupTiles'), grid=$('recipientBar');
+const quick=$('quickAddContactBtn').parentNode, line=$('recipientsLine');
+document.querySelector('label.field-note[style]')?.remove();
+grid.className='people';body.append(modes,tiles,grid,line,quick);$('composer').prepend(who);
+const photoIn=el('input');photoIn.type='file';photoIn.accept='image/*';photoIn.hidden=true;document.body.append(photoIn);
+let photoFor=null;
+photoIn.onchange=()=>{const file=photoIn.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=el('canvas'),s=Math.min(i.width,i.height);c.width=c.height=128;c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,128,128);const p=state.contacts.find(x=>x.id===photoFor);if(p){p.photo=c.toDataURL('image/jpeg',.8);update();}};i.src=r.result;};r.readAsDataURL(file);photoIn.value='';};
+const keyOf=c=>(c[by]||'').trim()||'ללא שיוך';
+const shown=()=>state.contacts.filter(c=>filter===ALL||keyOf(c)===filter);
+renderGroupTiles=function(){
+  modes.textContent='';tiles.textContent='';
+  [['group','לפי קבוצה'],['company','לפי חברה']].forEach(([k,t])=>modes.append(btn(t,()=>{by=k;filter=ALL;render();},'mini-btn'+(by===k?' active':''))));
+  const names=[ALL,...new Set(state.contacts.map(keyOf))];if(!names.includes(filter))filter=ALL;
+  names.forEach(n=>tiles.append(btn(n,()=>{filter=n;render();},'group-tile'+(filter===n?' active':''))));
+  const ids=shown().map(c=>c.id), every=ids.length&&ids.every(i=>state.selectedIds.includes(i));
+  modes.append(btn(every?'הסרת כל המוצגים':'בחירת כל המוצגים',()=>{state.selectedIds=every?state.selectedIds.filter(i=>!ids.includes(i)):[...new Set([...state.selectedIds,...ids])];update();}));
+};
+renderRecipientChips=function(){
+  grid.textContent='';
+  shown().forEach(c=>{
+    const on=state.selectedIds.includes(c.id), name=c.name||c.email, card=el('div','person');
+    const pick=btn('',()=>{state.selectedIds=on?state.selectedIds.filter(i=>i!==c.id):[...state.selectedIds,c.id];update();},'pick');
+    pick.setAttribute('aria-pressed',on);
+    let face;if(String(c.photo).startsWith('data:image/')){face=el('img','face');face.src=c.photo;face.alt='';}else face=el('span','face',name.slice(0,2));
+    pick.append(face,el('span','pname',name));
+    const cam=btn('📷',()=>{photoFor=c.id;photoIn.click();},'cam');cam.setAttribute('aria-label','תמונה עבור '+name);
+    card.append(pick,cam);if(on)card.append(el('span','tick','✓'));grid.append(card);
+  });
+  if(!state.contacts.length)grid.append(el('div','empty-state','הוסיפו נמען ראשון בשורה שלמטה'));
+  const emails=state.contacts.filter(c=>state.selectedIds.includes(c.id)&&c.email).map(c=>c.email);
+  line.textContent=emails.length?`נבחרו ${emails.length}: ${emails.join(', ')}`:'לא נבחרו נמענים';return emails;
+};
+$('quickAddContactBtn').addEventListener('click',()=>{const m=$('quickContactEmail').value.trim().toLowerCase(),f=filter,k=by;setTimeout(()=>{const c=state.contacts.find(x=>x.email.toLowerCase()===m);if(c&&f!==ALL&&f!=='ללא שיוך'){c[k]=f;update();}});});
+$('contactCompany').placeholder='חברה';
+const gIn=el('input');gIn.type='text';gIn.placeholder='קבוצה';gIn.maxLength=80;gIn.setAttribute('aria-label','קבוצה');$('contactCompany').parentNode.append(gIn);
+$('contactsList').addEventListener('click',e=>{if(e.target.textContent!=='ערוך')return;const i=[...$('contactsList').children].indexOf(e.target.closest('.contact-row'));gIn.value=state.contacts[i]?.group||'';},true);
+$('saveContactBtn').addEventListener('click',()=>{const m=$('contactEmail').value.trim(),n=$('contactName').value.trim(),g=gIn.value.trim().slice(0,80);setTimeout(()=>{const c=state.contacts.find(x=>x.email===m&&x.name===n);if(c){c.group=g;gIn.value='';update();}});});
+
+/* named templates */
+const preview=$('invitePreview'), tbar=el('div','bar'), sbar=el('div','bar'), tname=el('input');
+tname.type='text';tname.placeholder='שם לתבנית';tname.maxLength=60;tname.setAttribute('aria-label','שם לתבנית');
+preview.closest('.field').before(tbar);$('saveTplBtn').parentNode.before(sbar);$('saveTplBtn').parentNode.hidden=true;
+const origRender=render;
+function fill(tpl){const slot=state.templates[state.lang], t=state.tplType, old=slot[t];if(tpl!=null)slot[t]=tpl;origRender();const out=preview.value;slot[t]=old;persist();return out;}
+render=function(){
+  const keep=dirty?preview.value:null, cur=named.list.find(x=>x.name===named.active);
+  if(cur){state.lang=cur.lang;fill(cur.text);}else origRender();
+  if(keep!=null)preview.value=keep;
+  tbar.textContent='';
+  if(dirty)tbar.append(btn('ביטול העריכה הידנית',()=>{dirty=false;render();}));
+  named.list.forEach(x=>tbar.append(btn(x.name,()=>{named.active=x.name;tname.value=x.name;dirty=false;storageWrite(NKEY,named);render();},'mini-btn'+(named.active===x.name?' active':''))));
+};
+sbar.append(tname,btn('שמירת תבנית',()=>{
+  const name=tname.value.trim();if(!name){feedback('כתבו שם לתבנית');tname.focus();return;}
+  let text=preview.value;const [en,he,link]=fill('{{slots_en}}\n§\n{{slots_he}}\n§\n{{link_line}}').split('\n§\n');dirty=false;
+  [[en,'{{slots_en}}'],[he,'{{slots_he}}'],[link,'{{link_line}}'],[$('meetingTitle').value.trim(),'{{title}}']].forEach(([a,b])=>{if(a)text=text.split(a).join(b);});
+  named.list=named.list.filter(x=>x.name!==name).concat({name,lang:state.lang,text});named.active=name;storageWrite(NKEY,named);render();feedback('התבנית נשמרה');
+}),btn('מחיקה',()=>{if(!named.active)return;named.list=named.list.filter(x=>x.name!==named.active);named.active=null;tname.value='';storageWrite(NKEY,named);render();}));
+preview.addEventListener('input',()=>{dirty=true;});
+['templateType','tabEn','tabHe'].forEach(id=>$(id).addEventListener(id==='templateType'?'change':'click',()=>{named.active=null;dirty=false;storageWrite(NKEY,named);}));
+
+/* themes, Orthodox Easter, open by default */
+const labels={'':'בהיר',aurora:'כהה',sunset:'ניגודיות גבוהה'};
+document.querySelectorAll('.theme-swatch').forEach(b=>{const t=labels[b.dataset.theme||''];b.lastElementChild.textContent=t;b.setAttribute('aria-label',t);});
+const origHol=getHolidayName;
+getHolidayName=function(z,ymd){if(!['Europe/Sofia','Europe/Skopje'].includes(z.tz))return origHol(z,ymd);const y=+ymd.slice(0,4),d=(19*(y%19)+15)%30,e=(2*(y%4)+4*(y%7)-d+34)%7,n=d+e+114,dt=new Date(Date.UTC(y,Math.floor(n/31)-1,n%31+14));return ymd===dt.toISOString().slice(0,10)?'Orthodox Easter':origHol({...z,easterAware:false},ymd);};
+setTimeout(()=>{$('composer').hidden=false;$('composeBtn').hidden=true;document.body.classList.add('composer-open');});
+
+/* wizard */
+const E={E:'Europe',A:'Asia',F:'Africa',M:'America',P:'Pacific',I:'Indian',T:'Atlantic'};
+const C='AD:E/Andorra,AF:A/Kabul,AG:M/Antigua,AL:E/Tirane,AM:A/Yerevan,AO:F/Luanda,AR:M/Argentina/Buenos_Aires,AT:E/Vienna,AZ:A/Baku,BA:E/Sarajevo,BB:M/Barbados,BD:A/Dhaka,BE:E/Brussels,BF:F/Ouagadougou,BH:A/Bahrain,BI:F/Bujumbura,BJ:F/Porto-Novo,BN:A/Brunei,BO:M/La_Paz,BR:M/Sao_Paulo,BS:M/Nassau,BT:A/Thimphu,BW:F/Gaborone,BY:E/Minsk,BZ:M/Belize,CA:M/Toronto,CD:F/Kinshasa,CF:F/Bangui,CG:F/Brazzaville,CH:E/Zurich,CI:F/Abidjan,CL:M/Santiago,CM:F/Douala,CO:M/Bogota,CR:M/Costa_Rica,CU:M/Havana,CV:T/Cape_Verde,CY:A/Nicosia,CZ:E/Prague,DJ:F/Djibouti,DK:E/Copenhagen,DM:M/Dominica,DO:M/Santo_Domingo,DZ:F/Algiers,EC:M/Guayaquil,EE:E/Tallinn,EG:F/Cairo,ER:F/Asmara,ES:E/Madrid,ET:F/Addis_Ababa,FI:E/Helsinki,FJ:P/Fiji,FM:P/Pohnpei,GA:F/Libreville,GD:M/Grenada,GE:A/Tbilisi,GH:F/Accra,GM:F/Banjul,GN:F/Conakry,GQ:F/Malabo,GR:E/Athens,GT:M/Guatemala,GW:F/Bissau,GY:M/Guyana,HK:A/Hong_Kong,HN:M/Tegucigalpa,HR:E/Zagreb,HT:M/Port-au-Prince,HU:E/Budapest,ID:A/Jakarta,IE:E/Dublin,IQ:A/Baghdad,IR:A/Tehran,IS:T/Reykjavik,IT:E/Rome,JM:M/Jamaica,JO:A/Amman,KE:F/Nairobi,KG:A/Bishkek,KH:A/Phnom_Penh,KI:P/Tarawa,KM:I/Comoro,KN:M/St_Kitts,KP:A/Pyongyang,KR:A/Seoul,KW:A/Kuwait,KZ:A/Almaty,LA:A/Vientiane,LB:A/Beirut,LC:M/St_Lucia,LI:E/Vaduz,LK:A/Colombo,LR:F/Monrovia,LS:F/Maseru,LT:E/Vilnius,LU:E/Luxembourg,LV:E/Riga,LY:F/Tripoli,MA:F/Casablanca,MC:E/Monaco,MD:E/Chisinau,ME:E/Podgorica,MG:I/Antananarivo,MH:P/Majuro,ML:F/Bamako,MM:A/Yangon,MN:A/Ulaanbaatar,MR:F/Nouakchott,MT:E/Malta,MU:I/Mauritius,MV:I/Maldives,MW:F/Blantyre,MX:M/Mexico_City,MY:A/Kuala_Lumpur,MZ:F/Maputo,NA:F/Windhoek,NE:F/Niamey,NG:F/Lagos,NI:M/Managua,NL:E/Amsterdam,NO:E/Oslo,NP:A/Kathmandu,NR:P/Nauru,NZ:P/Auckland,OM:A/Muscat,PA:M/Panama,PE:M/Lima,PG:P/Port_Moresby,PH:A/Manila,PK:A/Karachi,PL:E/Warsaw,PS:A/Hebron,PT:E/Lisbon,PW:P/Palau,PY:M/Asuncion,QA:A/Qatar,RO:E/Bucharest,RS:E/Belgrade,RW:F/Kigali,SB:P/Guadalcanal,SC:I/Mahe,SD:F/Khartoum,SE:E/Stockholm,SG:A/Singapore,SI:E/Ljubljana,SK:E/Bratislava,SL:F/Freetown,SM:E/San_Marino,SN:F/Dakar,SO:F/Mogadishu,SR:M/Paramaribo,SS:F/Juba,ST:F/Sao_Tome,SV:M/El_Salvador,SY:A/Damascus,SZ:F/Mbabane,TD:F/Ndjamena,TG:F/Lome,TH:A/Bangkok,TJ:A/Dushanbe,TL:A/Dili,TM:A/Ashgabat,TN:F/Tunis,TO:P/Tongatapu,TR:E/Istanbul,TT:M/Port_of_Spain,TV:P/Funafuti,TW:A/Taipei,TZ:F/Dar_es_Salaam,UA:E/Kyiv,UG:F/Kampala,UY:M/Montevideo,UZ:A/Tashkent,VA:E/Vatican,VC:M/St_Vincent,VE:M/Caracas,VN:A/Ho_Chi_Minh,VU:P/Efate,WS:P/Apia,YE:A/Aden,ZA:F/Johannesburg,ZM:F/Lusaka,ZW:F/Harare';
+const he=new Intl.DisplayNames(['he'],{type:'region'}), en=new Intl.DisplayNames(['en'],{type:'region'});
+const add=(n,e,tz,w)=>{try{new Intl.DateTimeFormat('en',{timeZone:tz});}catch{return;}if(BASE_ZONES.some(z=>z.tz===tz))return;BASE_ZONES.push({name:n,short:n,enName:e,tz,std:'local',dst:'local',lon:0,lat:0,noMap:true,noHol:true,weekendDays:w,fixedHolidays:{}});};
+C.split(',').forEach(x=>{const[c,p]=x.split(':'),tz=E[p[0]]+p.slice(1);add(he.of(c),en.of(c),tz,'BH BD DZ EG IQ JO KW LY MV OM PS QA SD SY YE'.includes(c)?[5,6]:'IR AF'.includes(c)?[4,5]:c==='NP'?[6]:[0,6]);});
+[['ארה״ב – שיקגו','US Central','America/Chicago'],['ארה״ב – דנוור','US Mountain','America/Denver'],['קנדה – ונקובר','Canada (Vancouver)','America/Vancouver']].forEach(z=>add(...z,[0,6]));
+
+const UKEY='timesync_v16_use', use=storageRead(UKEY,{fav:[],n:{}});
+let step=1, all=false, q='', hour='10:00';
+const zone=()=>allZones().find(z=>z.tz===$('targetZone').value)||BASE_ZONES[0];
+const nav=el('nav','steps'), s1=el('section'), hero=el('section','hero'), cal=el('section','tile'), foot=el('div','foot');
+const search=el('input'), grid1=el('div','countries'), more=btn('',()=>{all=!all;draw1();});
+search.type='text';search.placeholder='חיפוש מדינה';search.setAttribute('aria-label','חיפוש מדינה');search.oninput=()=>{q=search.value.trim().toLowerCase();draw1();};
+s1.append(search,grid1,more);
+function go(n){
+  if(n>2&&!state.slots.length){feedback('בחרו לפחות מועד אחד');alert('בחרו לפחות מועד אחד');return;}
+  step=n;render();window.scrollTo(0,0);
+}
+function choose(tz){
+  if(tz!==$('targetZone').value||!use.n[tz])state.slots=[];
+  $('targetZone').value=tz;use.n[tz]=(use.n[tz]||0)+1;storageWrite(UKEY,use);dirty=false;focusZoneOnMap(tz);go(2);
+}
+function draw1(){
+  const rank=z=>(use.fav.includes(z.tz)?1e6:0)+(use.n[z.tz]||0)*100+(FAVS.some(f=>f.tz===z.tz)?1:0);
+  let list=allZones().filter(z=>(z.name+' '+z.enName).toLowerCase().includes(q)).sort((a,b)=>rank(b)-rank(a)||a.name.localeCompare(b.name,'he'));
+  if(!all&&!q)list=list.slice(0,Math.max(12,use.fav.length));
+  grid1.textContent='';const now=new Date();
+  list.forEach(z=>{const p=getLocalParts(now,z.tz),card=el('div','person'),b=btn('',()=>choose(z.tz),'pick'),on=use.fav.includes(z.tz);
+    b.append(el('span','cname',z.name),el('span','ctime',p.timeStr),el('span','cdate',p.dateHe));
+    const star=btn(on?'★':'☆',()=>{use.fav=on?use.fav.filter(t=>t!==z.tz):[...use.fav,z.tz];storageWrite(UKEY,use);draw1();},'cam');star.setAttribute('aria-label','מועדפת: '+z.name);star.setAttribute('aria-pressed',on);
+    card.append(b,star);grid1.append(card);});
+  more.textContent=all?'הצגת המובילות בלבד':'הצגת כל המדינות';more.hidden=!!q;
+}
+function draw2(){
+  const z=zone(),p=getLocalParts(new Date(),z.tz);
+  hero.textContent='';hero.append(el('h2','',z.name),el('div','',`${p.timeStr} | ${p.dateHe}`));
+  if(z.noHol)hero.append(el('div','warn','אין בכלי נתוני חגים למדינה זו. נבדקים רק סופ״ש ושעות עבודה.'));
+  cal.textContent='';const body=el('div','tile-body'),t=el('input'),days=el('div','days');
+  t.type='time';t.value=hour;t.onchange=()=>{if(t.value){hour=t.value;render();}};
+  const lab=el('label','','שעה (שעון ישראל) ואז לחצו על תאריכים, עד 6');lab.append(t);
+  for(let i=1;i<=28;i++){
+    const date=getLocalParts(new Date(Date.now()+i*864e5),'Asia/Jerusalem').ymd,at=parseIsraelTime(date,hour),tg=getLocalParts(at,z.tz),c=detectConflicts(z,getLocalParts(at,'Asia/Jerusalem'),tg);
+    const k=state.slots.findIndex(s=>s.date===date&&s.time===hour);
+    const b=btn('',()=>{if(k>=0)state.slots.splice(k,1);else if(state.slots.length<6)state.slots.push({date,time:hour});else return alert('אפשר לבחור עד 6 מועדים');dirty=false;render();},'day '+(c.length?'bad':'good'));
+    const d=new Date(date+'T12:00:00');
+    b.append(el('b','',`${d.getDate()}.${d.getMonth()+1}`),el('small','',d.toLocaleDateString('he-IL',{weekday:'short'})),el('small','',c.length?'⚠️ '+c.length:'✓'));
+    b.title=c.map(x=>x.text).join(', ')||'לא נמצאה התנגשות';b.setAttribute('aria-pressed',k>=0);days.append(b);
+  }
+  body.append(lab,days,el('small','','ירוק: לא נמצאה התנגשות. אדום: יש התנגשות, והפירוט מופיע אחרי הבחירה.'));cal.append(body);
+}
+const prevRender=render;
+render=function(){
+  prevRender();
+  const names=['מדינה','מועדים','מוזמנים','מייל'];nav.textContent='';
+  names.forEach((n,i)=>{const b=btn(`${i+1}. ${n}`,()=>go(i+1),'mini-btn'+(step===i+1?' active':''));if(step===i+1)b.setAttribute('aria-current','step');nav.append(b);});
+  s1.hidden=step!==1;hero.hidden=cal.hidden=step!==2;$('tile-slots').hidden=step!==2;who.hidden=step!==3;$('tile-mail').hidden=step!==4;
+  $('commandResult').hidden=step!==2;$('mapToggleBtn').hidden=!!zone().noMap;if(step!==2||zone().noMap)$('mapPanel').hidden=true;
+  document.body.classList.toggle('composer-open',step===4);
+  foot.textContent='';if(step>1)foot.append(btn('חזרה',()=>go(step-1),'btn'));if(step>1&&step<4)foot.append(btn('המשך ל'+names[step],()=>go(step+1),'btn btn-primary'));
+  if(step===1)draw1();if(step===2)draw2();
+};
+setTimeout(()=>{
+  const c=$('composer'),shell=c.parentNode;
+  ['.carousel-wrap','.fallback-details','#searchCountry'].forEach(x=>document.querySelector(x).style.display='none');
+  shell.insertBefore(nav,c);shell.insertBefore(s1,c);c.prepend(hero,$('commandResult'),$('mapPanel'),cal);c.append(foot);$('smartSlotsBtn').hidden=$('addSlotBtn').hidden=true;c.hidden=false;render();
+});
+
+const mapWrap = $('mapWrap');
       mapWrap.addEventListener('wheel', (e) => { e.preventDefault(); const r = $('worldMap').getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.22 : 0.82, ((e.clientX - r.left) / r.width) * 1000, ((e.clientY - r.top) / r.height) * 500, false); render(); }, { passive: false });
       mapWrap.addEventListener('pointerdown', (e) => { if (e.target.closest('.map-ctrl-btn')) return; mapCam.dragging = true; mapCam.lastX = e.clientX; mapCam.lastY = e.clientY; mapWrap.classList.add('dragging'); $('mapViewport').classList.add('no-anim'); });
       window.addEventListener('pointermove', (e) => { if (!mapCam.dragging) return; const r = $('worldMap').getBoundingClientRect(); mapCam.tx += ((e.clientX - mapCam.lastX) / r.width) * 1000; mapCam.ty += ((e.clientY - mapCam.lastY) / r.height) * 500; mapCam.lastX = e.clientX; mapCam.lastY = e.clientY; applyMapCam(false); });
@@ -1027,6 +1459,9 @@
       $('zoomOutBtn').addEventListener('click', () => { zoomAt(0.75, 500, 250, true); render(); });
       $('zoomResetBtn').addEventListener('click', () => { mapCam = { scale: 1, tx: 0, ty: 0, dragging: false, lastX: 0, lastY: 0 }; applyMapCam(true); render(); });
       $('toggleDayNightBtn').addEventListener('click', () => { state.showDayNight = !state.showDayNight; $('toggleDayNightBtn').classList.toggle('active', state.showDayNight); render(); });
+      $('carouselPrev').addEventListener('click', () => $('countryCarousel').scrollBy({ left: -230, behavior: 'smooth' }));
+      $('carouselNext').addEventListener('click', () => $('countryCarousel').scrollBy({ left: 230, behavior: 'smooth' }));
+      $('mapModeBtn').addEventListener('click', () => { state.mapTimeMode = state.mapTimeMode === 'slot' ? 'now' : 'slot'; persist(); render(); });
 
       $('smartSlotsBtn').addEventListener('click', () => { initSmartSlots(); render(); feedback('אופס ל-3 מועדים'); });
       $('addSlotBtn').addEventListener('click', () => {
@@ -1051,7 +1486,7 @@
         state.customZones = state.customZones.filter(x => x.tz !== tz).concat(item);
         populateZones($('targetZone')); populateZones($('contactZone')); $('targetZone').value = tz;
         $('newCountryName').value = ''; $('newCountryEn').value = '';
-        focusZoneOnMap(tz); scrollToTile('map'); render(); feedback('המדינה נוספה למפה');
+        focusZoneOnMap(tz); closeSettings(); setMapPanelOpen(true); window.scrollTo({ top: 0, behavior: 'smooth' }); render(); feedback('המדינה נוספה למפה');
       });
 
       $('tabEn').addEventListener('click', () => { state.lang = 'en'; render(); });
@@ -1062,14 +1497,29 @@
 
       $('saveContactBtn').addEventListener('click', () => {
         const name = sanitizeText($('contactName').value.trim(), 120), email = sanitizeText($('contactEmail').value.trim(), 180), tz = $('contactZone').value || 'America/New_York';
+        const company = sanitizeText($('contactCompany').value.trim(), 80);
         if (!email && !name) return;
         if (email && !isValidEmail(email)) { feedback('כתובת אימייל לא תקינה'); return; }
         if (!state.editingContactId && state.contacts.length >= MAX_CONTACTS) { feedback(`מקסימום ${MAX_CONTACTS} אנשי קשר`); return; }
-        if (state.editingContactId) { state.contacts = state.contacts.map(c => c.id === state.editingContactId ? { ...c, name, email, tz } : c); state.editingContactId = null; }
-        else { const id = 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); state.contacts.push({ id, name, email, tz }); state.selectedIds.push(id); }
-        $('contactName').value = ''; $('contactEmail').value = ''; persist(); render(); feedback('איש הקשר נשמר');
+        if (state.editingContactId) { state.contacts = state.contacts.map(c => c.id === state.editingContactId ? { ...c, name, email, tz, company } : c); state.editingContactId = null; }
+        else { const id = 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); state.contacts.push({ id, name, email, tz, company }); state.selectedIds.push(id); }
+        $('contactName').value = ''; $('contactEmail').value = ''; $('contactCompany').value = ''; persist(); render(); feedback('איש הקשר נשמר');
       });
-      $('clearContactFormBtn').addEventListener('click', () => { state.editingContactId = null; $('contactName').value = ''; $('contactEmail').value = ''; });
+      $('clearContactFormBtn').addEventListener('click', () => { state.editingContactId = null; $('contactName').value = ''; $('contactEmail').value = ''; $('contactCompany').value = ''; });
+
+      $('quickAddContactBtn').addEventListener('click', () => {
+        const name = sanitizeText($('quickContactName').value.trim(), 120), email = sanitizeText($('quickContactEmail').value.trim(), 180);
+        if (!email) { feedback('נא להזין כתובת אימייל'); return; }
+        if (!isValidEmail(email)) { feedback('כתובת אימייל לא תקינה'); return; }
+        if (state.contacts.length >= MAX_CONTACTS) { feedback(`מקסימום ${MAX_CONTACTS} אנשי קשר`); return; }
+        const existing = state.contacts.find(c => c.email.toLowerCase() === email.toLowerCase());
+        let id;
+        if (existing) { id = existing.id; if (name) existing.name = name; }
+        else { id = 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); state.contacts.push({ id, name, email, tz: 'America/New_York' }); }
+        state.selectedIds = [...new Set([...state.selectedIds, id])];
+        $('quickContactName').value = ''; $('quickContactEmail').value = '';
+        persist(); render(); feedback('הנמען נוסף ונבחר');
+      });
 
       $('exportJsonBtn').addEventListener('click', () => {
         const payload = { version: 'timesync-v8', exportedAt: new Date().toISOString(), contacts: state.contacts, templates: state.templates, customZones: state.customZones };
@@ -1085,7 +1535,7 @@
           try {
             const parsed = JSON.parse(String(reader.result || '{}'));
             if (Array.isArray(parsed.contacts)) {
-              state.contacts = parsed.contacts.filter(c => c && (c.email || c.name)).slice(0, MAX_CONTACTS).map((c, idx) => ({ id: String(c.id || `imp_${Date.now()}_${idx}`), name: sanitizeText(c.name, 120), email: sanitizeText(c.email, 180), tz: String(c.tz || 'America/New_York').slice(0, 60) }));
+              state.contacts = parsed.contacts.filter(c => c && (c.email || c.name)).slice(0, MAX_CONTACTS).map((c, idx) => ({ id: String(c.id || `imp_${Date.now()}_${idx}`), name: sanitizeText(c.name, 120), email: sanitizeText(c.email, 180), tz: String(c.tz || 'America/New_York').slice(0, 60), company: sanitizeText(c.company, 80), group: sanitizeText(c.group, 80), photo: /^data:image\/jpeg;base64,/.test(c.photo) ? c.photo : '' }));
               state.selectedIds = state.contacts.map(c => c.id);
             }
             if (parsed.templates && typeof parsed.templates === 'object') { ['en', 'he'].forEach(lang => { if (parsed.templates[lang] && typeof parsed.templates[lang] === 'object') state.templates[lang] = Object.assign({}, DEFAULT_TEMPLATES[lang], parsed.templates[lang]); }); }
@@ -1106,7 +1556,27 @@
       });
 
       $('copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('invitePreview').value); feedback('ההודעה הועתקה'); } catch { feedback('העתקה ידנית נדרשת (סמנו ו-Ctrl+C)'); } });
-      $('mailtoBtn').addEventListener('click', () => { const to = encodeURIComponent($('selectedRecipients').value.split(',').map(s => s.trim()).filter(Boolean).join(',')); window.location.href = `mailto:${to}?subject=${encodeURIComponent(sanitizeText($('meetingTitle').value.trim(), 140) || 'Meeting Proposal')}&body=${encodeURIComponent($('invitePreview').value)}`; });
+      $('mailtoBtn').addEventListener('click', () => {
+        const emails = state.contacts.filter(c => state.selectedIds.includes(c.id) && c.email).map(c => c.email);
+        const to = encodeURIComponent(emails.join(','));
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent(sanitizeText($('meetingTitle').value.trim(), 140) || 'Meeting Proposal')}&body=${encodeURIComponent($('invitePreview').value)}`;
+      });
+      $('settingsBtn').addEventListener('click', openSettings);
+      $('closeSettingsBtn').addEventListener('click', closeSettings);
+      $('settingsOverlay').addEventListener('click', (e) => { if (e.target === $('settingsOverlay')) closeSettings(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('settingsOverlay').hidden) closeSettings(); });
+
+      function applyTheme(theme) {
+        state.theme = theme || '';
+        if (state.theme) document.documentElement.setAttribute('data-theme', state.theme);
+        else document.documentElement.removeAttribute('data-theme');
+        document.querySelectorAll('.theme-swatch').forEach(b => b.classList.toggle('selected', (b.dataset.theme || '') === state.theme));
+      }
+      document.querySelectorAll('.theme-swatch').forEach(b => b.addEventListener('click', () => { applyTheme(b.dataset.theme || ''); persist(); feedback('ערכת הצבעים עודכנה'); }));
+
+      $('composeBtn').addEventListener('click', () => setComposerOpen($('composer').hidden));
+      $('mapToggleBtn').addEventListener('click', () => setMapPanelOpen($('mapPanel').hidden));
+
       $('compactBtn').addEventListener('click', () => { state.compact = true; document.body.classList.add('compact'); persist(); });
       $('widgetDock').addEventListener('click', () => { state.compact = false; document.body.classList.remove('compact'); persist(); });
       $('widgetDock').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); state.compact = false; document.body.classList.remove('compact'); persist(); } });
@@ -1115,11 +1585,12 @@
       const saved = storageRead(PREFS_KEY, {});
       state.customZones = storageRead(CUSTOM_ZONES_KEY, []);
       populateZones($('targetZone')); populateZones($('contactZone'));
-      state.contacts = storageRead(CONTACTS_KEY, [{ id: 'c_1', name: 'Martin (EU)', email: 'martin@example.com', tz: 'Europe/Berlin' }, { id: 'c_2', name: 'Aaron (US)', email: 'aaron@example.com', tz: 'America/New_York' }]);
+      state.contacts = storageRead(CONTACTS_KEY, [{ id: 'c_1', name: 'Martin (EU)', email: 'martin@example.com', tz: 'Europe/Berlin', company: 'Acme GmbH' }, { id: 'c_2', name: 'Aaron (US)', email: 'aaron@example.com', tz: 'America/New_York', company: 'Acme Inc' }]);
       state.selectedIds = Array.isArray(saved.selectedIds) ? saved.selectedIds : ['c_1'];
       state.templates = Object.assign(JSON.parse(JSON.stringify(DEFAULT_TEMPLATES)), storageRead(TPL_KEY, {}));
       state.slots = Array.isArray(saved.slots) && saved.slots.length >= 1 ? saved.slots : (initSmartSlots(), state.slots);
       if (typeof saved.showDayNight === 'boolean') { state.showDayNight = saved.showDayNight; $('toggleDayNightBtn').classList.toggle('active', state.showDayNight); }
+      if (saved.mapTimeMode === 'slot' || saved.mapTimeMode === 'now') state.mapTimeMode = saved.mapTimeMode;
       if (saved.tz) $('targetZone').value = saved.tz;
       if (saved.duration) $('durationSelect').value = saved.duration;
       if (saved.platform) $('platformSelect').value = saved.platform;
@@ -1127,8 +1598,10 @@
       if (saved.lang) state.lang = saved.lang;
       if (saved.tplType) { state.tplType = saved.tplType; $('templateType').value = saved.tplType; }
       if (saved.compact) { state.compact = true; document.body.classList.add('compact'); }
+      applyTheme(saved.theme || '');
       focusZoneOnMap($('targetZone').value);
       render();
+      setInterval(render, 60000);
     })();
   </script>
 </body>
