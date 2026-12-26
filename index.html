@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="Referrer-Policy" content="no-referrer">
-  <title>TimeSync Pro 16 | תיאום פגישות בינלאומי</title>
+  <title>TimeSync Pro 18 | תיאום פגישות בינלאומי</title>
   <style>
     :root {
       --bg: #eef3fb;
@@ -435,6 +435,34 @@ html{font-size:17px}body{background:var(--bg)}.command-bar{position:static}
 .day.bad{background:var(--conflict-bg);color:var(--conflict-text);border-color:var(--conflict-border)}
 .day[aria-pressed=true]{outline:4px solid var(--primary)}
 .foot{display:flex;gap:8px}.foot button{flex:1}
+:root{--bg:#f3ede1;--surface:#fffdf8;--surface-alt:#f8f1e4;--primary:#2d4159;--accent:#4d7a73;--primary-soft:#eaf0ee;--text:#2a241e;--muted:#6b6152;--border:#e6ddc9;--input-bg:#fffdf8;--chip-bg:#fffdf8;--on:#fff;--shadow:0 6px 20px #2d415914;--shadow-lg:0 8px 24px #2d415924}
+body{font-family:-apple-system,"Segoe UI",system-ui,Arial,sans-serif}
+.shell{gap:14px}
+.command-bar{background:linear-gradient(135deg,#1a2c42,#2d4159);color:#fff;border:0;border-radius:0 0 30px 30px;padding:20px;backdrop-filter:none}
+.command-bar .brand h1{font-size:1.5rem}.brand-icon{display:none}
+.command-bar .icon-btn{background:#ffffff1f;border-color:#ffffff55;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.stat{background:#ffffff1a;border:1px solid #ffffff40;border-radius:14px;padding:8px;text-align:center}.stat b{display:block;font-size:1.4rem}.stat span{font-size:.72rem}
+.steps .mini-btn{background:var(--surface);border-radius:12px;min-height:48px}
+.steps .mini-btn.active{background:var(--primary);color:var(--on)}
+.tile,.pick{box-shadow:var(--shadow);border-width:1px}.tile{border-radius:14px}.pick{background:var(--surface)}
+.pick:hover{border-color:var(--primary);transform:translateY(-2px)}
+.hero,.foot .btn-primary,#copyBtn{background:linear-gradient(100deg,#2d4159,#4d7a73)!important;color:#fff!important}
+.foot .btn{min-height:54px;font-size:1rem;border-radius:14px}
+.saved{text-align:center;font-size:.75rem;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+html,body{overflow-x:hidden}
+.shell,.composer,.composer>*,.tile-body,section{min-width:0;max-width:100%}
+input,select,textarea{font-size:max(16px,1rem)!important;min-width:0;max-width:100%}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}
+.slot-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.countries,.people{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 4px 14px}
+.countries>.person{flex:0 0 min(68vw,230px);scroll-snap-align:start}
+.people>.person{flex:0 0 min(42vw,170px);scroll-snap-align:start}
+.countries.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow:visible}
+.pick{min-height:150px}.cname{font-size:1.15rem}.ctime{font-size:2.3rem}.cdate{font-size:.8rem}
+.face{width:84px;height:84px;font-size:1.5rem}.pname{font-size:1rem}.cam{width:44px;height:44px;font-size:1.1rem}
+.arrows{display:flex;justify-content:space-between}.arrows button{width:56px;min-height:48px;font-size:1.6rem}
 </style>
 </head>
 <body>
@@ -453,7 +481,7 @@ html{font-size:17px}body{background:var(--bg)}.command-bar{position:static}
       <div class="cmd-top">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">TS</div>
-          <h1>TimeSync Pro 16</h1>
+          <h1>TimeSync Pro 18</h1>
         </div>
         <div class="header-actions">
           <button type="button" class="icon-btn" id="settingsBtn" title="הגדרות: מדינות, אנשי קשר, עיצוב, גיבוי" aria-label="פתח הגדרות">⚙️</button>
@@ -1448,6 +1476,25 @@ setTimeout(()=>{
   ['.carousel-wrap','.fallback-details','#searchCountry'].forEach(x=>document.querySelector(x).style.display='none');
   shell.insertBefore(nav,c);shell.insertBefore(s1,c);c.prepend(hero,$('commandResult'),$('mapPanel'),cal);c.append(foot);$('smartSlotsBtn').hidden=$('addSlotBtn').hidden=true;c.hidden=false;render();
 });
+
+/* look */
+const stats=el('div','stats'), bar=document.querySelector('.command-bar');bar.append(stats);
+const hr=new Date().getHours();document.querySelector('.brand h1').textContent=hr<5?'לילה טוב':hr<12?'בוקר טוב':hr<18?'צהריים טובים':'ערב טוב';
+document.querySelector('.shell').append(el('div','saved','✓ נשמר אוטומטית בדפדפן הזה'));
+const lookRender=render;
+render=function(){
+  lookRender();const z=zone();stats.textContent='';
+  const bad=state.slots.filter(s=>{const at=parseIsraelTime(s.date,s.time);return detectConflicts(z,getLocalParts(at,'Asia/Jerusalem'),getLocalParts(at,z.tz)).length;}).length;
+  [[state.slots.length,'מועדים'],[state.contacts.filter(c=>state.selectedIds.includes(c.id)).length,'מוזמנים'],[bad,'עם התנגשות']].forEach(([n,t])=>{const d=el('div','stat');d.append(el('b','',n),el('span','',t));stats.append(d);});
+};
+
+/* carousel */
+const arrows=track=>{const a=el('div','arrows');[['›',1,'הקודם'],['‹',-1,'הבא']].forEach(([t,dir,label])=>{const b=btn(t,()=>track.scrollBy({left:dir*track.clientWidth*.8,behavior:'smooth'}));b.setAttribute('aria-label',label);a.append(b);});track.after(a);return a;};
+const nav1=arrows(grid1);arrows(grid);
+const baseDraw1=draw1;
+draw1=function(){const x=grid1.scrollLeft, wide=all||!!q;baseDraw1();grid1.classList.toggle('all',wide);nav1.hidden=wide;grid1.scrollLeft=x;};
+const carRender=render;
+render=function(){const a=grid1.scrollLeft,b=grid.scrollLeft;carRender();grid1.scrollLeft=a;grid.scrollLeft=b;};
 
 const mapWrap = $('mapWrap');
       mapWrap.addEventListener('wheel', (e) => { e.preventDefault(); const r = $('worldMap').getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.22 : 0.82, ((e.clientX - r.left) / r.width) * 1000, ((e.clientY - r.top) / r.height) * 500, false); render(); }, { passive: false });
