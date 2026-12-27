@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="Referrer-Policy" content="no-referrer">
-  <title>TimeSync Pro 18 | תיאום פגישות בינלאומי</title>
+  <title>TimeSync Pro 25 | תיאום פגישות בינלאומי</title>
   <style>
     :root {
       --bg: #eef3fb;
@@ -442,7 +442,7 @@ body{font-family:-apple-system,"Segoe UI",system-ui,Arial,sans-serif}
 .command-bar .brand h1{font-size:1.5rem}.brand-icon{display:none}
 .command-bar .icon-btn{background:#ffffff1f;border-color:#ffffff55;color:#fff}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-.stat{background:#ffffff1a;border:1px solid #ffffff40;border-radius:14px;padding:8px;text-align:center}.stat b{display:block;font-size:1.4rem}.stat span{font-size:.72rem}
+.stat{background:#ffffff1a;border:1px solid #ffffff40;border-radius:14px;padding:8px;text-align:center}.stat b{display:block;font-size:1.4rem}.stat span,.recipients-line{font-size:.72rem}
 .steps .mini-btn{background:var(--surface);border-radius:12px;min-height:48px}
 .steps .mini-btn.active{background:var(--primary);color:var(--on)}
 .tile,.pick{box-shadow:var(--shadow);border-width:1px}.tile{border-radius:14px}.pick{background:var(--surface)}
@@ -464,6 +464,30 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}
 .face{width:84px;height:84px;font-size:1.5rem}.pname{font-size:1rem}.cam{width:44px;height:44px;font-size:1.1rem}
 .arrows{display:flex;justify-content:space-between}.arrows button{width:56px;min-height:48px;font-size:1.6rem}
 </style>
+<style>.day.mid{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border)}.quick-add-row input{flex:1 1 100%}</style>
+<style>.mini-btn,.group-tile,#copyBtn,#mailtoBtn,.cr-map-btn{min-height:44px;min-width:44px}.cr-map-btn{width:44px;height:44px}.cr-label,.cr-tag,.gt-count,.tile-badge,.map-legend,.cdate,.stat span,.recipients-line{font-size:max(12px,.75rem)!important}.subject{font-weight:700;margin-bottom:6px}</style>
+<style>.brand{display:block}.brand .sub{font-size:.9rem;opacity:.85}
+.shell{padding-bottom:calc(170px + var(--safe-b))}
+.steps{position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--surface);border-top:1px solid var(--border);padding:4px 6px calc(4px + var(--safe-b));margin:0}
+.steps .mini-btn{display:flex;flex-direction:column;align-items:center;border:0;background:none;box-shadow:none;color:var(--muted);font-size:.75rem}
+.steps .mini-btn.active{background:var(--primary-soft);color:var(--primary)!important}
+.ic{font-size:1.35rem;line-height:1.3}
+.sticky-bar{bottom:calc(66px + var(--safe-b));padding-bottom:8px}
+.prog{padding:14px;overflow:visible;flex:none}.prog-head{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px}
+.track{height:12px;border-radius:99px;background:var(--primary-soft);overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(100deg,#2d4159,#4d7a73)}
+.tile,.pick,.slot-card{border-radius:18px}
+.countries .pick,.people .pick{border-right:6px solid #4d7a73}
+.slot-card{background:var(--surface);border-right:6px solid #3f7359;padding:14px}.slot-card.conflict{background:var(--surface);border-right-color:#b5533c}
+.slot-top-actions .mini-btn,.group-tile,.bar .mini-btn{border-radius:99px}
+.slot-top-actions .mini-btn{background:#3f7359;color:#fff;border:0}.slot-top-actions .btn-danger{background:#f6e0d9;color:#8c3520}
+.person:nth-child(3n+1) .face{background:#a4503c;color:#fff}.person:nth-child(3n+2) .face{background:#8a5a12;color:#fff}.person:nth-child(3n) .face{background:#3f7359;color:#fff}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + var(--safe-b));z-index:100;background:#3f7359;color:#fff;font-weight:700;padding:14px 22px;border-radius:14px;box-shadow:0 8px 24px #0004;width:max-content;max-width:90vw;visibility:hidden}
+.toast.on{visibility:visible}
+</style>
+<style>.countries,.countries.all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;padding:4px 0}.countries .pick{aspect-ratio:auto;height:100%;min-height:136px;padding:40px 6px 10px;gap:4px}.cname{font-size:.95rem}.ctime{font-size:1.7rem}.cdate{font-size:.75rem}.settings-body .contact-row .mini-btn{flex-shrink:0}</style>
+<style>.swatch-default{background:linear-gradient(135deg,#2d4159,#4d7a73)}</style>
+<style>:root[data-theme="coral"]{--bg:#fdf1f3;--surface:#fff;--surface-alt:#fff5f6;--primary:#9d174d;--accent:#6d28d9;--primary-soft:#fce7ef;--text:#2b1220;--muted:#6e4a5c;--border:#f0d5de;--input-bg:#fff;--chip-bg:#fff;--on:#fff}:root[data-theme="coral"] .command-bar,:root[data-theme="coral"] .hero,:root[data-theme="coral"] #copyBtn,:root[data-theme="coral"] .foot .btn-primary,:root[data-theme="coral"] .track i{background:linear-gradient(120deg,#be123c,#9d174d 45%,#6d28d9)!important}:root[data-theme="coral"] .countries .pick,:root[data-theme="coral"] .people .pick{border-right-color:#be123c}.swatch-coral{background:linear-gradient(135deg,#be123c,#6d28d9)}.theme-grid{grid-template-columns:repeat(2,1fr)}</style>
+<style>.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}.modes .mini-btn{min-height:52px;font-size:1rem;background:var(--surface)}.modes .mini-btn.active{background:var(--primary);color:var(--on)}.msgview{display:flex;flex-direction:column;gap:10px}.msgview .bar{margin:0}.msgview .bar .btn{flex:1;min-height:52px}.tpls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tpls .pick{aspect-ratio:auto;min-height:96px;border-right:6px solid var(--accent)}</style>
 </head>
 <body>
   <div class="widget-dock" id="widgetDock" role="button" tabindex="0" aria-label="פתח את TimeSync Pro">
@@ -481,7 +505,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}
       <div class="cmd-top">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">TS</div>
-          <h1>TimeSync Pro 18</h1>
+          <h1>TimeSync Pro 25</h1>
         </div>
         <div class="header-actions">
           <button type="button" class="icon-btn" id="settingsBtn" title="הגדרות: מדינות, אנשי קשר, עיצוב, גיבוי" aria-label="פתח הגדרות">⚙️</button>
@@ -1496,6 +1520,196 @@ draw1=function(){const x=grid1.scrollLeft, wide=all||!!q;baseDraw1();grid1.class
 const carRender=render;
 render=function(){const a=grid1.scrollLeft,b=grid.scrollLeft;carRender();grid1.scrollLeft=a;grid.scrollLeft=b;};
 
+/* v19 fixes */
+let hourTz='';
+const fixDraw2=draw2;
+draw2=function(){
+  const z=zone();
+  if(z.tz!==hourTz){hourTz=z.tz;
+    const day=getLocalParts(new Date(Date.now()+864e5),'Asia/Jerusalem').ymd;
+    const local=h=>getLocalParts(parseIsraelTime(day,h+':00'),z.tz).hh, list=[10,11,12,14,15,16,17,18,19,20,9,8,21,22];
+    const h=list.find(h=>local(h)>=9&&local(h)<=17)??list.find(h=>local(h)>=8&&local(h)<19);
+    hour=String(h??10).padStart(2,'0')+':00';
+  }
+  fixDraw2();
+  cal.querySelectorAll('.day.bad').forEach(b=>{if(b.title.split(', ').every(t=>t.startsWith('מחוץ לשעות')))b.classList.replace('bad','mid');});
+  cal.querySelector('.tile-body').lastElementChild.textContent='ירוק: לא נמצאה התנגשות. צהוב: שעה לא נוחה ביעד. אדום: חג או סופ״ש.';
+};
+const fixRender=render;
+render=function(){fixRender();stats.hidden=step===1;const e=document.querySelector('#slotsList .empty-state');if(e)e.textContent='לחצו על תאריך בלוח כדי להוסיף מועד.';};
+document.querySelectorAll('.arrows button').forEach(b=>b.dir='ltr');
+
+/* v20 accessibility */
+let mailSubject='', shownStep=1;
+const subj=el('div','subject');$('invitePreview').closest('.field').prepend(subj);
+const sig=e=>[e.tagName,e.type,e.classList[0],e.getAttribute('aria-label')||e.textContent].join('|');
+const a11yRender=render;
+render=function(){
+  const f=document.activeElement, key=f&&f!==document.body&&!f.id?sig(f):null, id=f&&f.id;
+  a11yRender();
+  const m=$('invitePreview').value.match(/^(?:Subject|נושא):[ \t]*(.*)\n+/);
+  if(m){mailSubject=m[1];$('invitePreview').value=$('invitePreview').value.slice(m[0].length);}
+  subj.textContent='נושא: '+mailSubject;
+  if(step!==shownStep){shownStep=step;nav.querySelector('[aria-current]')?.focus();}
+  else if(document.activeElement===document.body){const t=id?$(id):key&&[...document.querySelectorAll('button,input')].find(e=>sig(e)===key);t?.focus({preventScroll:true});}
+};
+const inertBg=on=>['.shell','.sticky-bar'].forEach(s=>document.querySelector(s).inert=on);
+const open0=openSettings, close0=closeSettings;
+openSettings=function(){open0();inertBg(true);$('closeSettingsBtn').focus();};
+closeSettings=function(){close0();inertBg(false);$('settingsBtn').focus();};
+document.querySelector('.shell').setAttribute('role','main');$('commandBar').setAttribute('role','group');
+setTimeout(()=>{if(!storageRead('timesync_v20_he',0)){storageWrite('timesync_v20_he',1);state.lang='he';render();}});
+
+/* v21 look */
+const prog=el('section','tile prog'), toast=el('div','toast');toast.setAttribute('role','status');document.body.append(toast);
+let toastT;
+feedback=function(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('on'),2600);};
+window.alert=feedback;
+const sub=el('div','sub');document.querySelector('.brand h1').after(sub);
+const icons=['🌍','📅','👥','✉️'], titles=['לאן מזמנים?','מתי נפגשים?','את מי מזמינים?','ההודעה מוכנה'];
+const lookRender2=render;
+render=function(){
+  lookRender2();
+  nav.querySelectorAll('button').forEach((b,i)=>{const name=b.textContent.replace(/^\d\. /,'');b.textContent='';const ic=el('span','ic',icons[i]);ic.setAttribute('aria-hidden','true');b.append(ic,el('span','',name));});
+  sub.textContent=titles[step-1];
+  if(!prog.isConnected&&nav.isConnected)nav.after(prog);
+  prog.textContent='';const head=el('div','prog-head');head.append(el('span','',`שלב ${step} מתוך 4`),el('span','',`${step*25}%`));const track=el('div','track'),fillBar=el('i');fillBar.style.width=step*25+'%';track.append(fillBar);prog.append(head,track);
+};
+
+/* v22 favorites only */
+if(!use.seeded){if(!use.fav.length)use.fav=FAVS.map(f=>f.tz);use.seeded=1;storageWrite(UKEY,use);}
+const favSec=el('section','settings-section'), favQ=el('input'), favList=el('div','contacts-list scroll-pane');
+favQ.type='text';favQ.placeholder='חיפוש מדינה';favQ.setAttribute('aria-label','חיפוש מדינה');
+favSec.append(el('h3','','המדינות שלי'),favQ,favList);document.querySelector('.settings-body').prepend(favSec);
+const emptyFav=el('div','empty-state','אין מדינות במסך. הוסיפו מדינה מההגדרות.');
+const addFav=btn('＋ הוספה או הסרה של מדינות',()=>{openSettings();drawFav();favQ.focus();},'btn btn-block');
+s1.append(emptyFav,addFav);search.hidden=true;
+const toggleFav=z=>{const on=use.fav.includes(z.tz);use.fav=on?use.fav.filter(t=>t!==z.tz):[...use.fav,z.tz];storageWrite(UKEY,use);feedback((on?'הוסרה: ':'נוספה: ')+z.name);draw1();drawFav();};
+function drawFav(){
+  const t=favQ.value.trim().toLowerCase(), top=favList.scrollTop;favList.textContent='';
+  allZones().filter(z=>(z.name+' '+z.enName).toLowerCase().includes(t))
+    .sort((a,b)=>use.fav.includes(b.tz)-use.fav.includes(a.tz)||a.name.localeCompare(b.name,'he'))
+    .forEach(z=>{const on=use.fav.includes(z.tz), row=el('div','contact-row');
+      const b=btn(on?'★ הסרה':'☆ הוספה',()=>{toggleFav(z);[...favList.querySelectorAll('button')].find(x=>x.dataset.tz===z.tz)?.focus({preventScroll:true});});
+      b.dataset.tz=z.tz;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label','מועדפת: '+z.name);row.append(el('span','',z.name),b);favList.append(row);});
+  favList.scrollTop=top;
+}
+favQ.oninput=()=>{favList.scrollTop=0;drawFav();};
+$('settingsBtn').addEventListener('click',drawFav);
+draw1=function(){
+  const now=new Date();grid1.textContent='';nav1.hidden=true;more.hidden=true;
+  const list=use.fav.map(tz=>allZones().find(z=>z.tz===tz)).filter(Boolean);
+  emptyFav.hidden=!!list.length;
+  list.forEach(z=>{const p=getLocalParts(now,z.tz), card=el('div','person'), b=btn('',()=>choose(z.tz),'pick');
+    b.append(el('span','cname',z.name),el('span','ctime',p.timeStr),el('span','cdate',p.dateHe));
+    const star=btn('★',()=>toggleFav(z),'cam');star.setAttribute('aria-label','הסרה מהמועדפות: '+z.name);
+    card.append(b,star);grid1.append(card);});
+};
+
+/* v23 theme */
+const coral=el('button','theme-swatch');coral.type='button';coral.dataset.theme='coral';coral.setAttribute('aria-label','אורורה');coral.append(el('span','swatch-dot swatch-coral'),el('span','','אורורה'));$('themeGrid').append(coral);
+
+/* v24 messages */
+const MKEY='timesync_v24_msgs';
+const seed=[['תודות','תודה על הברכה','תודה על הברכה','תודה רבה על הברכה החמה, שימחה אותי מאוד.\nמאחל גם לך כל טוב.'],
+['מענה','אישור קבלת מייל','קיבלתי: {{נושא}}','מאשר שקיבלתי את פנייתך בנושא {{נושא}}.\nאבחן את הדברים ואשיב בהקדם.'],
+['תזכורות','תזכורת אדיבה','תזכורת: {{נושא}}','רק מזכיר בעדינות את המייל ששלחתי בנושא {{נושא}}.\nאשמח לעדכון כשיתאפשר.'],
+['תודות','תודה אחרי פגישה','תודה על הפגישה','תודה על הזמן ועל השיחה בנושא {{נושא}}.\nאשמח להמשיך מכאן.'],
+['בקשות','בקשת מידע','בקשה למידע: {{נושא}}','אשמח לקבל פרטים נוספים בנושא {{נושא}}.\nתודה מראש.'],
+['מענה','עדכון על עיכוב','עדכון: {{נושא}}','הטיפול בנושא {{נושא}} עדיין נמשך.\nאעדכן ברגע שיהיה חדש, ותודה על הסבלנות.'],
+['ברכות','ברכה לשנה החדשה','שנה טובה','שנה טובה ומוצלחת, בריאות והצלחה בכל.']].map((t,i)=>({id:'s'+i,cat:t[0],name:t[1],subject:t[2],body:'שלום {{שם}},\n'+t[3]}));
+let msgs=storageRead(MKEY,seed), mode='meet', cat=ALL, sel=msgs[0]?.id, edited=false, editing=null, sure=false;
+const saveMsgs=()=>storageWrite(MKEY,msgs);
+const modeBar=el('div','modes'), view=el('section','msgview'), cats=el('div','bar'), grid2=el('div','tpls'), tools=el('div','bar');
+const field=(label,tag)=>{const w=el('label','field',label),i=el(tag||'input');if(!tag)i.type='text';w.append(i);return[w,i];};
+const [wTopic,topic]=field('נושא ההודעה'), [wSign,sign]=field('החתימה שלי'), [wSub,subIn]=field('שורת נושא'), [wBody,out]=field('ההודעה','textarea');
+sign.value=storageRead('timesync_v24_sign','');out.dir=subIn.dir='auto';
+const [wName,eName]=field('שם התבנית'), [wCat,eCat]=field('קטגוריה'), [wES,eSub]=field('שורת נושא'), [wEB,eBody]=field('נוסח. אפשר להשתמש ב-{{שם}} וב-{{נושא}}','textarea');
+const form=el('div','tile tile-body'), acts=el('div','bar'), send=el('div','bar');
+function openForm(t){editing=t?.id||'new';eName.value=t?.name||'';eCat.value=t?.cat||(cat===ALL?'כללי':cat);eSub.value=t?.subject||'';eBody.value=t?.body||'שלום {{שם}},\n';render();eName.focus();}
+acts.append(btn('שמירת התבנית',()=>{const name=eName.value.trim();if(!name){feedback('כתבו שם לתבנית');return eName.focus();}
+  const t={id:editing==='new'?'m'+Date.now():editing,name,cat:eCat.value.trim()||'כללי',subject:eSub.value.trim(),body:eBody.value};
+  msgs=editing==='new'?[...msgs,t]:msgs.map(x=>x.id===t.id?t:x);sel=t.id;cat=ALL;editing=null;edited=false;saveMsgs();render();feedback('התבנית נשמרה');},'btn btn-primary'),
+  btn('ביטול',()=>{editing=null;render();},'btn'));
+form.append(wName,wCat,wES,wEB,acts);
+send.append(btn('העתקת ההודעה',async()=>{try{await navigator.clipboard.writeText(out.value);feedback('ההודעה הועתקה');}catch{feedback('סמנו את הטקסט והעתיקו');}},'btn btn-primary'),
+  btn('פתיחת מייל',()=>{const to=state.contacts.filter(c=>state.selectedIds.includes(c.id)&&c.email).map(c=>c.email);location.href=`mailto:${encodeURIComponent(to.join(','))}?subject=${encodeURIComponent(subIn.value)}&body=${encodeURIComponent(out.value)}`;},'btn'));
+view.append(cats,grid2,tools,form,wTopic,wSign,wSub,wBody,send);
+function drawMsg(){
+  cats.textContent='';grid2.textContent='';tools.textContent='';
+  const names=[ALL,...new Set(msgs.map(t=>t.cat))];if(!names.includes(cat))cat=ALL;
+  names.forEach(n=>{const b=btn(n,()=>{cat=n;render();},'group-tile'+(cat===n?' active':''));b.setAttribute('aria-pressed',cat===n);cats.append(b);});
+  msgs.filter(t=>cat===ALL||t.cat===cat).forEach(t=>{const b=btn('',()=>{sel=t.id;edited=false;sure=false;render();},'pick');b.setAttribute('aria-pressed',sel===t.id);b.append(el('span','cname',t.name),el('span','cdate',t.cat));grid2.append(b);});
+  const cur=msgs.find(t=>t.id===sel);
+  tools.append(btn('＋ תבנית חדשה',()=>openForm()));
+  if(cur)tools.append(btn('עריכה',()=>openForm(cur)),btn(sure?'ללחוץ שוב למחיקה':'מחיקה',()=>{if(!sure){sure=true;return render();}sure=false;msgs=msgs.filter(t=>t.id!==sel);sel=msgs[0]?.id;edited=false;saveMsgs();render();feedback('התבנית נמחקה');},'mini-btn btn-danger'));
+  if(edited)tools.append(btn('שחזור הנוסח',()=>{edited=false;render();}));
+  form.hidden=!editing;
+  if(!edited){
+    const to=state.contacts.filter(c=>state.selectedIds.includes(c.id));
+    const who1=to.length===1?(to[0].name||'').replace(/\s*\(.*\)/,''):to.length?'לכולם':'';
+    const fillIn=s=>s.replaceAll(' {{שם}}',who1?' '+who1:'').replaceAll('{{שם}}',who1).replaceAll('{{נושא}}',topic.value.trim()||'[נושא]');
+    subIn.value=cur?fillIn(cur.subject):'';out.value=cur?fillIn(cur.body)+(sign.value.trim()?'\n\nבברכה,\n'+sign.value.trim():''):'';
+  }
+}
+topic.oninput=sign.oninput=()=>{edited=false;storageWrite('timesync_v24_sign',sign.value);drawMsg();};
+out.oninput=subIn.oninput=()=>{if(!edited){edited=true;tools.append(btn('שחזור הנוסח',()=>{edited=false;render();}));}};
+const msgRender=render;
+render=function(){
+  const f=document.activeElement, key=mode==='msg'&&f&&f!==document.body&&!f.id?sig(f):null;
+  msgRender();if(!modeBar.isConnected)return;
+  const m=mode==='msg', c=$('composer');
+  modeBar.textContent='';[['meet','📅 זימון פגישה'],['msg','✍️ הודעות']].forEach(([k,t])=>{const b=btn(t,()=>{mode=k;render();},'mini-btn'+(mode===k?' active':''));b.setAttribute('aria-pressed',mode===k);modeBar.append(b);});
+  view.hidden=!m;c.hidden=nav.hidden=prog.hidden=m;
+  if(m){s1.hidden=true;stats.hidden=true;sub.textContent='איזו הודעה שולחים?';document.body.classList.remove('composer-open');if(who.parentNode!==view)view.insertBefore(who,wTopic);who.hidden=false;drawMsg();
+    if(key&&document.activeElement===document.body)[...document.querySelectorAll('button')].find(e=>sig(e)===key)?.focus({preventScroll:true});}
+  else if(who.parentNode===view)c.insertBefore(who,$('tile-slots')),who.hidden=step!==3;
+};
+$('importJsonFile').addEventListener('change',e=>{const file=e.target.files[0];if(file)file.text().then(t=>{const p=JSON.parse(t);if(Array.isArray(p.msgs)){msgs=p.msgs.filter(x=>x&&x.id&&x.name).map(x=>({id:String(x.id),name:String(x.name),cat:String(x.cat||'כללי'),subject:String(x.subject||''),body:String(x.body||''),subjectEn:String(x.subjectEn||''),bodyEn:String(x.bodyEn||'')}));saveMsgs();render();}}).catch(()=>{});});
+setTimeout(()=>{const c=$('composer');c.parentNode.insertBefore(modeBar,nav);c.parentNode.insertBefore(view,c);view.hidden=true;render();});
+
+/* v25 English + on-device translation */
+let mlang=storageRead('timesync_v25_lang','he');
+const EN=[['Thank you for your kind wishes','Thank you so much for your warm wishes, they truly made my day.\nWishing you all the best.'],
+['Received: {{נושא}}','I confirm that I received your message about {{נושא}}.\nI will look into it and get back to you shortly.'],
+['Reminder: {{נושא}}','Just a gentle reminder about the email I sent regarding {{נושא}}.\nI would appreciate an update when you have a chance.'],
+['Thank you for the meeting','Thank you for your time and for the conversation about {{נושא}}.\nI look forward to taking it from here.'],
+['Information request: {{נושא}}','I would appreciate more details about {{נושא}}.\nThank you in advance.'],
+['Update: {{נושא}}','We are still working on {{נושא}}.\nI will update you as soon as there is news. Thank you for your patience.'],
+['Happy New Year','Wishing you a happy and successful New Year, with good health.']];
+msgs.forEach(t=>{const e=EN[t.id.slice(1)];if(t.id[0]==='s'&&e&&t.bodyEn===undefined){t.subjectEn=e[0];t.bodyEn='Hi {{שם}},\n'+e[1];}});
+const langBar=el('div','bar');view.insertBefore(langBar,grid2);
+const [wSE,eSubEn]=field('שורת נושא באנגלית'), [wBE,eBodyEn]=field('נוסח באנגלית','textarea');eSubEn.dir=eBodyEn.dir='ltr';form.insertBefore(wSE,acts);form.insertBefore(wBE,acts);
+const baseOpen=openForm;
+openForm=function(t){baseOpen(t);eSubEn.value=t?.subjectEn||'';eBodyEn.value=t?.bodyEn||'';};
+const saveB=acts.firstChild, baseSave=saveB.onclick;
+saveB.onclick=()=>{const se=eSubEn.value,be=eBodyEn.value;baseSave();if(editing)return;const t=msgs.find(x=>x.id===sel);t.subjectEn=se;t.bodyEn=be;saveMsgs();render();};
+const baseMsg=drawMsg;
+drawMsg=function(){
+  const cur=msgs.find(t=>t.id===sel), en=mlang==='en', keep=cur&&[cur.subject,cur.body], was=edited;
+  if(en&&cur){cur.subject=cur.subjectEn||'';cur.body=cur.bodyEn||'';}
+  baseMsg();
+  if(keep)[cur.subject,cur.body]=keep;
+  if(en&&!was)[subIn,out].forEach(i=>i.value=i.value.replaceAll('לכולם','all').replace('בברכה,','Best regards,').replaceAll('[נושא]','[topic]'));
+  langBar.textContent='';[['he','עברית'],['en','English']].forEach(([k,n])=>{const b=btn(n,()=>{mlang=k;edited=false;storageWrite('timesync_v25_lang',k);render();},'mini-btn'+(mlang===k?' active':''));b.setAttribute('aria-pressed',mlang===k);langBar.append(b);});
+  if(en&&cur&&!cur.bodyEn)langBar.append(el('small','','לתבנית הזו אין עדיין נוסח באנגלית. הוסיפו דרך "עריכה".'));
+};
+const trBox=el('section','tile tile-body'), [wIn,trIn]=field('תרגום חופשי: כתבו בעברית או באנגלית','textarea'), [wOut,trOut]=field('התרגום','textarea'), trNote=el('small','');
+trIn.dir=trOut.dir='auto';trNote.setAttribute('role','status');
+const trBtn=btn('תרגום',async()=>{
+  const text=trIn.value.trim();if(!text)return trIn.focus();
+  if(!('Translator' in self)){trNote.textContent='הדפדפן הזה לא כולל מתרגם מובנה. נסו Chrome עדכני במחשב.';return;}
+  const from=/[\u0590-\u05FF]/.test(text)?'he':'en', to=from==='he'?'en':'he';
+  trBtn.disabled=true;trNote.textContent='מתרגם... בפעם הראשונה נדרש אינטרנט להורדת המודל.';
+  try{const tr=await Translator.create({sourceLanguage:from,targetLanguage:to});const lines=[];
+    for(const l of text.split('\n'))lines.push(l.trim()?await tr.translate(l):'');
+    trOut.value=lines.join('\n');trNote.textContent='תרגום מכונה. קראו לפני השליחה.';}
+  catch(e){trNote.textContent='התרגום לא הצליח בדפדפן הזה. ודאו חיבור לאינטרנט בפעם הראשונה ונסו שוב.';}
+  trBtn.disabled=false;
+},'btn btn-primary');
+trBox.append(wIn,trBtn,trNote,wOut,btn('להכניס את התרגום להודעה',()=>{if(!trOut.value)return;out.value=trOut.value;out.dispatchEvent(new Event('input'));feedback('התרגום הוכנס להודעה');}));
+view.append(trBox);
+
 const mapWrap = $('mapWrap');
       mapWrap.addEventListener('wheel', (e) => { e.preventDefault(); const r = $('worldMap').getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.22 : 0.82, ((e.clientX - r.left) / r.width) * 1000, ((e.clientY - r.top) / r.height) * 500, false); render(); }, { passive: false });
       mapWrap.addEventListener('pointerdown', (e) => { if (e.target.closest('.map-ctrl-btn')) return; mapCam.dragging = true; mapCam.lastX = e.clientX; mapCam.lastY = e.clientY; mapWrap.classList.add('dragging'); $('mapViewport').classList.add('no-anim'); });
@@ -1569,7 +1783,7 @@ const mapWrap = $('mapWrap');
       });
 
       $('exportJsonBtn').addEventListener('click', () => {
-        const payload = { version: 'timesync-v8', exportedAt: new Date().toISOString(), contacts: state.contacts, templates: state.templates, customZones: state.customZones };
+        const payload = { version: 'timesync-v8', exportedAt: new Date().toISOString(), contacts: state.contacts, templates: state.templates, customZones: state.customZones, msgs };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'timesync-backup-v8.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); feedback('גיבוי JSON הורד');
       });
@@ -1606,7 +1820,7 @@ const mapWrap = $('mapWrap');
       $('mailtoBtn').addEventListener('click', () => {
         const emails = state.contacts.filter(c => state.selectedIds.includes(c.id) && c.email).map(c => c.email);
         const to = encodeURIComponent(emails.join(','));
-        window.location.href = `mailto:${to}?subject=${encodeURIComponent(sanitizeText($('meetingTitle').value.trim(), 140) || 'Meeting Proposal')}&body=${encodeURIComponent($('invitePreview').value)}`;
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent($('invitePreview').value)}`;
       });
       $('settingsBtn').addEventListener('click', openSettings);
       $('closeSettingsBtn').addEventListener('click', closeSettings);
